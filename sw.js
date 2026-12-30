@@ -4,7 +4,7 @@
 // todo lo que no sea shell del mismo origen va directo a la red, sin tocar caché.
 'use strict';
 
-const CACHE = 'sparring-shell-v4.5';
+const CACHE = 'sparring-shell-v4.6';
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const SHELL_PATHS = new Set(
   SHELL.map((path) => new URL(path, self.registration.scope).pathname)

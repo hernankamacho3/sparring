@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="SPARRING v4.5: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Demo sin cuenta también disponible.">
+<meta name="description" content="SPARRING v4.6: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Demo sin cuenta también disponible.">
 <meta name="theme-color" content="#0a0b0d">
-<title>SPARRING v4.5 — Cuenta real + demo · NZ</title>
+<title>SPARRING v4.6 — Cuenta real + demo · NZ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0b0d%22/%3E%3Cpolygon%20points%3D%2220%2C7%2044%2C7%2057%2C20%2057%2C44%2044%2C57%2020%2C57%207%2C44%207%2C20%22%20fill%3D%22none%22%20stroke%3D%22%233a3d42%22%20stroke-width%3D%222.5%22/%3E%3Cpolygon%20points%3D%2215%2C19%2030%2C32%2015%2C45%2015%2C37.5%2021.5%2C32%2015%2C26.5%22%20fill%3D%22%23f2efe9%22/%3E%3Cpolygon%20points%3D%2249%2C19%2034%2C32%2049%2C45%2049%2C37.5%2042.5%2C32%2049%2C26.5%22%20fill%3D%22%23ff4a1f%22/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="SPARRING">
 <meta name="mobile-web-app-capable" content="yes">
@@ -456,6 +456,30 @@ button[disabled]{opacity:.55}
 .btn-row button{flex:1}
 .server-warn{border:1px solid rgba(232,179,75,.45);background:rgba(232,179,75,.09);color:#f3d9a4;border-radius:8px;padding:11px 13px;font-size:12.5px;line-height:1.45;margin:6px 0 4px}
 .bubble .bubble-time{display:block;font-size:10px;opacity:.65;margin-top:3px;text-align:right}
+
+/* --- v4.6 · directorio de gimnasios (sin reservas) --- */
+.gym-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.gym-filter{background:transparent;border:1px solid var(--line-strong);color:var(--bone-dim);border-radius:4px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:9px 13px}
+.gym-filter.on{background:var(--bone);border-color:var(--bone);color:var(--carbon)}
+.gym-filter b{color:var(--ember-2);font-weight:700}
+.gym-filter.on b{color:var(--ember)}
+.dir-card{padding:16px}
+.dir-name{font-family:var(--display);font-stretch:112%;font-weight:850;font-style:italic;font-size:19px;line-height:1.1;text-transform:uppercase;color:var(--bone)}
+.dir-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.dir-meta span{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:5px 9px;border-radius:3px;border:1px solid var(--line);color:var(--bone-dim)}
+.dir-meta .dir-disc{color:var(--ember-2);border-color:rgba(255,74,31,.4);background:rgba(255,74,31,.08)}
+.dir-addr{color:var(--bone-dim);font-size:13.5px;line-height:1.5;margin-top:10px}
+.dir-spar{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.dir-dot{width:8px;height:8px;border-radius:50%;flex:none;margin-top:5px}
+.dir-dot.yes{background:var(--pounamu)} .dir-dot.restricted{background:var(--gold)} .dir-dot.unknown{background:var(--bone-faint)}
+.dir-spar p{margin:0;color:var(--bone-dim);font-size:13px;line-height:1.55}
+.dir-spar p b{color:var(--bone);font-weight:700}
+.dir-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.dir-src{font-family:var(--mono);font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:var(--bone-faint);line-height:1.6;flex:1;min-width:140px}
+.dir-link{display:inline-block;border:1px solid var(--line-strong);color:var(--bone);text-decoration:none;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:10px 14px;border-radius:4px}
+.dir-link:active{background:rgba(242,239,233,.09)}
+.dir-note{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:16px;color:var(--bone-dim);font-size:13px;line-height:1.6}
+.dir-note b{color:var(--bone)}
 </style>
 </head>
 <body>
@@ -496,7 +520,7 @@ button[disabled]{opacity:.55}
     <button class="secondary" type="button" onclick="openAuth('login')" data-es="Ya tengo cuenta · Iniciar sesión" data-en="I have an account · Log in">Ya tengo cuenta · Iniciar sesión</button>
     <div class="or-row" data-es="o" data-en="or">o</div>
     <button class="secondary demo-entry" type="button" onclick="enterDemoMode()" data-es="Entrar a la demo (sin cuenta)" data-en="Enter the demo (no account)">Entrar a la demo (sin cuenta)</button>
-    <p class="sub" style="font-size:13px" data-es="v4.5 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado." data-en="v4.5 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. No ID document for now: unverified profile.">v4.5 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado.</p>
+    <p class="sub" style="font-size:13px" data-es="v4.6 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado." data-en="v4.6 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. No ID document for now: unverified profile.">v4.6 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado.</p>
   </div>
   <div class="hero-foot">Auckland · Aotearoa New Zealand</div>
 </section>
@@ -505,7 +529,7 @@ button[disabled]{opacity:.55}
 <section id="auth" class="screen">
   <button onclick="go('welcome')" style="background:none;color:#aaa;padding:0">← Volver</button>
   <div class="logo">SPARRING</div>
-  <div class="tag" data-es="Cuenta real · v4.5" data-en="Real account · v4.5">Cuenta real · v4.5</div>
+  <div class="tag" data-es="Cuenta real · v4.6" data-en="Real account · v4.6">Cuenta real · v4.6</div>
 
   <div id="authMain">
     <div class="auth-tabs" role="tablist">
@@ -800,24 +824,129 @@ button[disabled]{opacity:.55}
 <!-- GYMS & HUBS TAB SCREEN -->
 <section id="gyms_tab" class="screen">
   <div class="logo">SPARRING</div>
-  <div class="tag">ESPACIOS NEUTRALES Y SUPERVISADOS</div>
-  <h2>Gimnasios Asociados</h2>
-  <p class="sub">Reserva ring o espacio de tatami para sesiones controladas.</p>
-
-  <div class="gym-card">
-    <div class="gym-header">
-      <div>
-        <div style="font-weight:800;font-size:18px">City Boxing Club</div>
-        <div class="sub" style="font-size:12px">Auckland CBD · 1.2 km</div>
-      </div>
-      <span class="badge gym">🛡️ CENTRO VERIFICADO</span>
-    </div>
-    <p class="sub" style="margin-top:8px;font-size:12.5px">Ring completo, entrenadores supervisando en horario de open mat.</p>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-      <span style="font-size:12px;color:#35d07f;font-weight:700">✓ Ring disponible hoy</span>
-      <button class="primary" style="width:auto;padding:8px 14px;font-size:12px" onclick="toast('¡Ubicación reservada en City Boxing Club!')">Reservar ($5)</button>
-    </div>
+  <div class="tag" data-es="Directorio · Auckland" data-en="Directory · Auckland">Directorio · Auckland</div>
+  <h2 data-es="Gimnasios de combate" data-en="Combat gyms">Gimnasios de combate</h2>
+  <p class="sub" data-es="16 gimnasios reales de Auckland, verificados el 30 de diciembre de 2026. Por ahora Sparring no reserva ni cobra: contactá a cada gimnasio directo desde su sitio. En la mayoría, el sparring requiere invitación, aprobación del entrenador o ser del equipo de peleadores." data-en="16 real Auckland gyms, verified on 30 December 2026. Sparring does not book or charge yet: contact each gym directly through its site. At most of them, sparring requires an invitation, coach approval or being on the fighters team.">16 gimnasios reales de Auckland, verificados el 30 de diciembre de 2026. Por ahora Sparring no reserva ni cobra: contactá a cada gimnasio directo desde su sitio. En la mayoría, el sparring requiere invitación, aprobación del entrenador o ser del equipo de peleadores.</p>
+  <div class="gym-filters" role="group" aria-label="Disciplina / Discipline">
+    <button type="button" class="gym-filter on" data-gym-filter="all" onclick="filterGyms('all',this)"><span data-es="Todos" data-en="All">Todos</span> <b>16</b></button>
+    <button type="button" class="gym-filter" data-gym-filter="mma" onclick="filterGyms('mma',this)">MMA / Kickboxing <b>4</b></button>
+    <button type="button" class="gym-filter" data-gym-filter="muaythai" onclick="filterGyms('muaythai',this)">Muay Thai <b>5</b></button>
+    <button type="button" class="gym-filter" data-gym-filter="boxeo" onclick="filterGyms('boxeo',this)"><span data-es="Boxeo" data-en="Boxing">Boxeo</span> <b>3</b></button>
+    <button type="button" class="gym-filter" data-gym-filter="bjj" onclick="filterGyms('bjj',this)">BJJ <b>4</b></button>
   </div>
+  <article class="gym-card dir-card" data-gym-cat="mma">
+    <div class="dir-name">City Kickboxing</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Kickboxing / MMA" data-en="Kickboxing / MMA">Kickboxing / MMA</span><span>Morningside</span></div>
+    <div class="dir-addr" data-es="1 Gordon Road, Morningside, Auckland 1025" data-en="1 Gordon Road, Morningside, Auckland 1025">1 Gordon Road, Morningside, Auckland 1025</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="Clase «Kick Sparr» de sparring de Muay Thai kickboxing, para avanzados y principiantes, según la descripción pública del gimnasio." data-en="“Kick Sparr” Muay Thai kickboxing sparring class, for advanced and beginners, per the gym’s public description.">Clase «Kick Sparr» de sparring de Muay Thai kickboxing, para avanzados y principiantes, según la descripción pública del gimnasio.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: sitio oficial" data-en="Source: official site">Fuente: sitio oficial</span><a class="dir-link" href="http://www.citykickboxing.net.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="mma">
+    <div class="dir-name">Kings Academy</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Muay Thai · también boxeo, kickboxing, MMA y BJJ" data-en="Muay Thai · also boxing, kickboxing, MMA and BJJ">Muay Thai · también boxeo, kickboxing, MMA y BJJ</span><span>Auckland CBD</span></div>
+    <div class="dir-addr" data-es="60 Airedale Street, Auckland CBD, Auckland 1010 (Level 5 según fuentes secundarias)" data-en="60 Airedale Street, Auckland CBD, Auckland 1010 (Level 5 per secondary sources)">60 Airedale Street, Auckland CBD, Auckland 1010 (Level 5 según fuentes secundarias)</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="El sparring tiene su lugar en el horario y hay clase «Kickboxing Sparring», según fuentes secundarias; el sitio oficial no se pudo leer (pantalla anti-robot)." data-en="Sparring has its own place on the timetable, with a “Kickboxing Sparring” class, per secondary sources; the official site could not be read (anti-bot screen).">El sparring tiene su lugar en el horario y hay clase «Kickboxing Sparring», según fuentes secundarias; el sitio oficial no se pudo leer (pantalla anti-robot).</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: ficha pública y fuentes secundarias" data-en="Source: public listing and secondary sources">Fuente: ficha pública y fuentes secundarias</span><a class="dir-link" href="https://www.kingsacademy.club/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="mma">
+    <div class="dir-name">Auckland MMA</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="MMA" data-en="MMA">MMA</span><span>Pakuranga Heights</span></div>
+    <div class="dir-addr" data-es="56A Ben Lomond Crescent, Pakuranga Heights, Auckland 2010" data-en="56A Ben Lomond Crescent, Pakuranga Heights, Auckland 2010">56A Ben Lomond Crescent, Pakuranga Heights, Auckland 2010</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="Horario oficial con Fighters MMA Sparring, Kickboxing Sparring y Open Mat NoGi. Su sitio dice «Pakuranga»; la ficha pública, «Pakuranga Heights»." data-en="Official timetable with Fighters MMA Sparring, Kickboxing Sparring and Open Mat NoGi. Its site says “Pakuranga”; the public listing says “Pakuranga Heights”.">Horario oficial con Fighters MMA Sparring, Kickboxing Sparring y Open Mat NoGi. Su sitio dice «Pakuranga»; la ficha pública, «Pakuranga Heights».</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: sitio oficial" data-en="Source: official site">Fuente: sitio oficial</span><a class="dir-link" href="https://aucklandmma.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="mma">
+    <div class="dir-name">Unity MMA</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="MMA" data-en="MMA">MMA</span><span>Rosedale / Albany</span></div>
+    <div class="dir-addr" data-es="19B William Pickering Drive, Rosedale, Auckland 0632" data-en="19B William Pickering Drive, Rosedale, Auckland 0632">19B William Pickering Drive, Rosedale, Auckland 0632</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="Sparring opcional y supervisado según su sitio; además «Member Open Gym» para miembros y open mat de BJJ publicado." data-en="Optional, supervised sparring per its site; plus “Member Open Gym” for members and a published BJJ open mat.">Sparring opcional y supervisado según su sitio; además «Member Open Gym» para miembros y open mat de BJJ publicado.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: sitio oficial" data-en="Source: official site">Fuente: sitio oficial</span><a class="dir-link" href="http://unitymma.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="muaythai">
+    <div class="dir-name">Urban Sport Gym</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Muay Thai · también BJJ y MMA" data-en="Muay Thai · also BJJ and MMA">Muay Thai · también BJJ y MMA</span><span>Birkenhead</span></div>
+    <div class="dir-addr" data-es="62 Mokoia Rd (Rear Unit), Birkenhead, Auckland 0626" data-en="62 Mokoia Rd (Rear Unit), Birkenhead, Auckland 0626">62 Mokoia Rd (Rear Unit), Birkenhead, Auckland 0626</div>
+    <div class="dir-spar"><span class="dir-dot restricted" aria-hidden="true"></span><p><b data-es="Sparring restringido" data-en="Restricted sparring">Sparring restringido</b> · <span data-es="«Urban Fight Team»: clases solo para peleadores, con sparring, solo por invitación." data-en="“Urban Fight Team”: fighters-only classes with sparring, by invitation only.">«Urban Fight Team»: clases solo para peleadores, con sparring, solo por invitación.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: sitio oficial" data-en="Source: official site">Fuente: sitio oficial</span><a class="dir-link" href="https://urbansport.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="muaythai">
+    <div class="dir-name">JAI Thai Boxing Gym</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Muay Thai" data-en="Muay Thai">Muay Thai</span><span>Auckland CBD</span></div>
+    <div class="dir-addr" data-es="76 Anzac Avenue, Auckland CBD, Auckland 1010" data-en="76 Anzac Avenue, Auckland CBD, Auckland 1010">76 Anzac Avenue, Auckland CBD, Auckland 1010</div>
+    <div class="dir-spar"><span class="dir-dot restricted" aria-hidden="true"></span><p><b data-es="Sparring restringido" data-en="Restricted sparring">Sparring restringido</b> · <span data-es="Clase «Sparring» controlada y supervisada: requiere aprobación de un entrenador y equipo propio. Las membresías Silver/Gold incluyen Open Gym." data-en="Controlled, supervised “Sparring” class: coach approval and your own gear required. Silver/Gold memberships include Open Gym.">Clase «Sparring» controlada y supervisada: requiere aprobación de un entrenador y equipo propio. Las membresías Silver/Gold incluyen Open Gym.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: sitio oficial" data-en="Source: official site">Fuente: sitio oficial</span><a class="dir-link" href="https://www.jaithaiboxing.com/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="muaythai">
+    <div class="dir-name">Team Hardcore Thaiboxing</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Muay Thai" data-en="Muay Thai">Muay Thai</span></div>
+    <div class="dir-addr" data-es="34B Monmouth St, Auckland 1021" data-en="34B Monmouth St, Auckland 1021">34B Monmouth St, Auckland 1021</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="«Sparring» y «Fighters class» entre las ofertas públicas de su ficha. Barrio sin verificar." data-en="“Sparring” and “Fighters class” among its public listing’s offerings. Suburb not verified.">«Sparring» y «Fighters class» entre las ofertas públicas de su ficha. Barrio sin verificar.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: ficha pública y sitio oficial" data-en="Source: public listing and official site">Fuente: ficha pública y sitio oficial</span><a class="dir-link" href="https://www.teamhardcorethaiboxing.com/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="muaythai">
+    <div class="dir-name">Paramount Muay Thai Gym</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Muay Thai" data-en="Muay Thai">Muay Thai</span><span>Manurewa</span></div>
+    <div class="dir-addr" data-es="Level 1, 19/185 Great South Road, Manurewa, Auckland 2102" data-en="Level 1, 19/185 Great South Road, Manurewa, Auckland 2102">Level 1, 19/185 Great South Road, Manurewa, Auckland 2102</div>
+    <div class="dir-spar"><span class="dir-dot unknown" aria-hidden="true"></span><p><b data-es="Sparring sin verificar" data-en="Sparring not verified">Sparring sin verificar</b> · <span data-es="Hay clase «Fighters Only» por invitación/aprobación, pero no se verificó una clase de sparring como tal." data-en="There is an invitation/approval-only “Fighters Only” class, but no sparring class as such was verified.">Hay clase «Fighters Only» por invitación/aprobación, pero no se verificó una clase de sparring como tal.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: ficha pública" data-en="Source: public listing">Fuente: ficha pública</span><a class="dir-link" href="https://www.paramountmuaythaigym.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="muaythai">
+    <div class="dir-name">Balmoral Lee Gar Gym</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Muay Thai · también kickboxing, boxeo, wrestling y BJJ" data-en="Muay Thai · also kickboxing, boxing, wrestling and BJJ">Muay Thai · también kickboxing, boxeo, wrestling y BJJ</span><span>Balmoral</span></div>
+    <div class="dir-addr" data-es="2/345 Sandringham Rd, Auckland 1025" data-en="2/345 Sandringham Rd, Auckland 1025">2/345 Sandringham Rd, Auckland 1025</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="«Sparring» entre sus ofertas públicas; «Fighters Class» solo por invitación. Sin sitio web propio verificado." data-en="“Sparring” among its public offerings; “Fighters Class” by invitation only. No verified website of its own.">«Sparring» entre sus ofertas públicas; «Fighters Class» solo por invitación. Sin sitio web propio verificado.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: ficha pública" data-en="Source: public listing">Fuente: ficha pública</span><a class="dir-link" href="https://www.facebook.com/balmoralleegargym" target="_blank" rel="noopener"><span data-es="Facebook" data-en="Facebook">Facebook</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="boxeo">
+    <div class="dir-name">Boxing Central</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Boxeo" data-en="Boxing">Boxeo</span><span>Eden Terrace</span></div>
+    <div class="dir-addr" data-es="143 Newton Road, Eden Terrace, Auckland" data-en="143 Newton Road, Eden Terrace, Auckland">143 Newton Road, Eden Terrace, Auckland</div>
+    <div class="dir-spar"><span class="dir-dot unknown" aria-hidden="true"></span><p><b data-es="Sparring sin verificar" data-en="Sparring not verified">Sparring sin verificar</b> · <span data-es="No se verificó sparring ni entrenamiento abierto en fuentes públicas. Eso no significa que no lo ofrezca: consultá directamente." data-en="No sparring or open training was verified in public sources. That does not mean it is not offered: ask the gym directly.">No se verificó sparring ni entrenamiento abierto en fuentes públicas. Eso no significa que no lo ofrezca: consultá directamente.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: sitio oficial" data-en="Source: official site">Fuente: sitio oficial</span><a class="dir-link" href="https://boxingcentral.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="boxeo">
+    <div class="dir-name">The Foundry Boxing Club</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Boxeo" data-en="Boxing">Boxeo</span><span>Grey Lynn</span></div>
+    <div class="dir-addr" data-es="299 Great North Road, Grey Lynn, Auckland 1021" data-en="299 Great North Road, Grey Lynn, Auckland 1021">299 Great North Road, Grey Lynn, Auckland 1021</div>
+    <div class="dir-spar"><span class="dir-dot restricted" aria-hidden="true"></span><p><b data-es="Sparring restringido" data-en="Restricted sparring">Sparring restringido</b> · <span data-es="Sábado «Novice Sparring» (consultar con los entrenadores) y «Fighters Sparring» solo por invitación, según su horario oficial." data-en="Saturday “Novice Sparring” (check with the coaches) and invitation-only “Fighters Sparring”, per its official timetable.">Sábado «Novice Sparring» (consultar con los entrenadores) y «Fighters Sparring» solo por invitación, según su horario oficial.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: sitio oficial" data-en="Source: official site">Fuente: sitio oficial</span><a class="dir-link" href="https://www.thefoundryboxingclub.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="boxeo">
+    <div class="dir-name">Underground Boxing</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="Boxeo" data-en="Boxing">Boxeo</span><span>Auckland CBD</span></div>
+    <div class="dir-addr" data-es="2 Princes St, Auckland CBD, Auckland 1010" data-en="2 Princes St, Auckland CBD, Auckland 1010">2 Princes St, Auckland CBD, Auckland 1010</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="«Sparring sessions» entre las ofertas públicas de su ficha." data-en="“Sparring sessions” among its public listing’s offerings.">«Sparring sessions» entre las ofertas públicas de su ficha.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: ficha pública" data-en="Source: public listing">Fuente: ficha pública</span><a class="dir-link" href="https://undergroundboxing.merlin.site/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="bjj">
+    <div class="dir-name">Cornerstone Brazilian Jiu Jitsu</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="BJJ" data-en="BJJ">BJJ</span><span>Northcote</span></div>
+    <div class="dir-addr" data-es="88 College Road, Northcote, Auckland 0627" data-en="88 College Road, Northcote, Auckland 0627">88 College Road, Northcote, Auckland 0627</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="«Open mat» entre sus ofertas públicas; open mats publicados en su Instagram." data-en="“Open mat” among its public offerings; open mats posted on its Instagram.">«Open mat» entre sus ofertas públicas; open mats publicados en su Instagram.</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: sitio oficial y ficha pública" data-en="Source: official site and public listing">Fuente: sitio oficial y ficha pública</span><a class="dir-link" href="https://csbjj.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="bjj">
+    <div class="dir-name">Syzygy BJJ</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="BJJ" data-en="BJJ">BJJ</span><span>Glenfield</span></div>
+    <div class="dir-addr" data-es="127 Sunnybrae Road, Glenfield, Auckland 0627" data-en="127 Sunnybrae Road, Glenfield, Auckland 0627">127 Sunnybrae Road, Glenfield, Auckland 0627</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="Open Mat jueves y sábado según el horario publicado (fuente secundaria que cita el timetable oficial)." data-en="Open Mat on Thursday and Saturday per the published timetable (secondary source citing the official timetable).">Open Mat jueves y sábado según el horario publicado (fuente secundaria que cita el timetable oficial).</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: ficha pública y fuente secundaria" data-en="Source: public listing and secondary source">Fuente: ficha pública y fuente secundaria</span><a class="dir-link" href="http://www.syzygybjj.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="bjj">
+    <div class="dir-name">DS Team Jiu Jitsu New Zealand</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="BJJ" data-en="BJJ">BJJ</span><span>Newmarket</span></div>
+    <div class="dir-addr" data-es="44 Broadway, Newmarket, Auckland 1023" data-en="44 Broadway, Newmarket, Auckland 1023">44 Broadway, Newmarket, Auckland 1023</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="«Open mat» entre las ofertas públicas de su ficha (no se vio en la home oficial leída)." data-en="“Open mat” among its public listing’s offerings (not seen on the official home page read).">«Open mat» entre las ofertas públicas de su ficha (no se vio en la home oficial leída).</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: ficha pública y sitio oficial" data-en="Source: public listing and official site">Fuente: ficha pública y sitio oficial</span><a class="dir-link" href="https://www.dsjiujitsuschool.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <article class="gym-card dir-card" data-gym-cat="bjj">
+    <div class="dir-name">Coast Academy Albany</div>
+    <div class="dir-meta"><span class="dir-disc" data-es="BJJ" data-en="BJJ">BJJ</span><span>Albany</span></div>
+    <div class="dir-addr" data-es="Unit G03/7 Rose Garden Ln, Albany, Auckland 0632" data-en="Unit G03/7 Rose Garden Ln, Albany, Auckland 0632">Unit G03/7 Rose Garden Ln, Albany, Auckland 0632</div>
+    <div class="dir-spar"><span class="dir-dot yes" aria-hidden="true"></span><p><b data-es="Sparring / abierto publicado" data-en="Published sparring / open training">Sparring / abierto publicado</b> · <span data-es="«Open mat» entre sus ofertas públicas y en su horario publicado. Su sitio escribe la dirección como «3/7 Rose Garden Lane»." data-en="“Open mat” among its public offerings and in its published timetable. Its site writes the address as “3/7 Rose Garden Lane”.">«Open mat» entre sus ofertas públicas y en su horario publicado. Su sitio escribe la dirección como «3/7 Rose Garden Lane».</span></p></div>
+    <div class="dir-foot"><span class="dir-src" data-es="Fuente: sitio oficial y ficha pública" data-en="Source: official site and public listing">Fuente: sitio oficial y ficha pública</span><a class="dir-link" href="http://www.coastacademy.co.nz/" target="_blank" rel="noopener"><span data-es="Sitio oficial" data-en="Official site">Sitio oficial</span> ↗</a></div>
+  </article>
+  <div class="dir-note" data-es-html="<b>Antes de ir:</b> los horarios y clases cambian, y varios gimnasios publican horario de fiestas de fin de año. Reconfirmá en el sitio oficial de cada gimnasio. «Sin verificar» significa que no se encontró en fuentes públicas, no que no lo ofrezcan." data-en-html="<b>Before you go:</b> timetables and classes change, and several gyms publish holiday schedules. Reconfirm on each gym’s official site. “Not verified” means it was not found in public sources, not that it is not offered."><b>Antes de ir:</b> los horarios y clases cambian, y varios gimnasios publican horario de fiestas de fin de año. Reconfirmá en el sitio oficial de cada gimnasio. «Sin verificar» significa que no se encontró en fuentes públicas, no que no lo ofrezcan.</div>
 </section>
 
 <!-- PROGRESS TAB SCREEN -->
@@ -2221,12 +2350,6 @@ function enhanceUI(){
     $$('#discover .actions .circle').forEach((b,i)=>b.setAttribute('aria-label',labels[i]));
   }
   $$('[data-avatar]').forEach(img=>{const c=candidateByName(img.dataset.avatar);if(c&&c.photos[0].img)img.src=c.photos[0].img;});
-  const gymBtn=document.querySelector('#gyms_tab .gym-card .primary');
-  if(gymBtn){
-    const reserved=!!reservations.cityBoxing;
-    gymBtn.textContent=reserved?'Cancelar reserva':'Reservar ($5)';
-    gymBtn.onclick=()=>{reservations.cityBoxing=!reservations.cityBoxing;gymBtn.textContent=reservations.cityBoxing?'Cancelar reserva':'Reservar ($5)';persist();toast(reservations.cityBoxing?'Reserva de ejemplo guardada solo en este dispositivo. No se hizo ningún pago.':'Reserva cancelada.',reservations.cityBoxing?'success':'info');};
-  }
   const logout=document.querySelector('#my_profile .stack .secondary');
   if(logout)logout.onclick=logoutApp;
   const verifyBox=$('idbox');
@@ -4530,6 +4653,15 @@ if(isIOS){ mode='ios'; setTimeout(render,2500); }
 new MutationObserver(function(){ if(mode) render(); })
   .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
+</script>
+<script>
+/* SPARRING v4.6 — filtro del directorio de gimnasios (solo presentación) */
+function filterGyms(cat,btn){
+  document.querySelectorAll('.gym-filter').forEach(function(b){b.classList.toggle('on',b===btn);});
+  document.querySelectorAll('#gyms_tab .dir-card').forEach(function(card){
+    card.style.display=(cat==='all'||card.dataset.gymCat===cat)?'':'none';
+  });
+}
 </script>
 </body>
 </html>
