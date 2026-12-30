@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="SPARRING v4.3: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Demo sin cuenta también disponible.">
+<meta name="description" content="SPARRING v4.4: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Demo sin cuenta también disponible.">
 <meta name="theme-color" content="#0a0b0d">
-<title>SPARRING v4.3 — Cuenta real + demo · NZ</title>
+<title>SPARRING v4.4 — Cuenta real + demo · NZ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0b0d%22/%3E%3Cpolygon%20points%3D%2220%2C7%2044%2C7%2057%2C20%2057%2C44%2044%2C57%2020%2C57%207%2C44%207%2C20%22%20fill%3D%22none%22%20stroke%3D%22%233a3d42%22%20stroke-width%3D%222.5%22/%3E%3Cpolygon%20points%3D%2215%2C19%2030%2C32%2015%2C45%2015%2C37.5%2021.5%2C32%2015%2C26.5%22%20fill%3D%22%23f2efe9%22/%3E%3Cpolygon%20points%3D%2249%2C19%2034%2C32%2049%2C45%2049%2C37.5%2042.5%2C32%2049%2C26.5%22%20fill%3D%22%23ff4a1f%22/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="SPARRING">
 <meta name="mobile-web-app-capable" content="yes">
@@ -357,6 +357,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .circle{width:62px;height:62px}
 .pass{background:var(--carbon-3);border:1px solid var(--line-strong);color:var(--bone-dim)}
 .like{background:var(--ember);border:none;color:#fff;box-shadow:0 10px 26px rgba(255,74,31,.38)}
+.actions button:disabled{opacity:.3;box-shadow:none;cursor:not-allowed}
+.swipe-card.empty-card{cursor:default}
 .hintrow{font-family:var(--mono);font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--bone-faint)}
 .profile-hero{border-radius:14px;border:1px solid var(--line);background:var(--carbon-2)}
 
@@ -494,7 +496,7 @@ button[disabled]{opacity:.55}
     <button class="secondary" type="button" onclick="openAuth('login')" data-es="Ya tengo cuenta · Iniciar sesión" data-en="I have an account · Log in">Ya tengo cuenta · Iniciar sesión</button>
     <div class="or-row" data-es="o" data-en="or">o</div>
     <button class="secondary demo-entry" type="button" onclick="enterDemoMode()" data-es="Entrar a la demo (sin cuenta)" data-en="Enter the demo (no account)">Entrar a la demo (sin cuenta)</button>
-    <p class="sub" style="font-size:13px" data-es="v4.3 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado." data-en="v4.3 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. No ID document for now: unverified profile.">v4.3 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado.</p>
+    <p class="sub" style="font-size:13px" data-es="v4.4 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado." data-en="v4.4 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. No ID document for now: unverified profile.">v4.4 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado.</p>
   </div>
   <div class="hero-foot">Auckland · Aotearoa New Zealand</div>
 </section>
@@ -503,7 +505,7 @@ button[disabled]{opacity:.55}
 <section id="auth" class="screen">
   <button onclick="go('welcome')" style="background:none;color:#aaa;padding:0">← Volver</button>
   <div class="logo">SPARRING</div>
-  <div class="tag" data-es="Cuenta real · v4.3" data-en="Real account · v4.3">Cuenta real · v4.3</div>
+  <div class="tag" data-es="Cuenta real · v4.4" data-en="Real account · v4.4">Cuenta real · v4.4</div>
 
   <div id="authMain">
     <div class="auth-tabs" role="tablist">
@@ -1391,11 +1393,10 @@ function saveProfileChanges() {
 }
 
 function go(id){
-  const nameInput = document.getElementById('inputName');
-  const lastNameInput = document.getElementById('inputLastName');
-
-  if(nameInput && nameInput.value) userProfile.name = nameInput.value;
-  if(lastNameInput && lastNameInput.value) userProfile.lastName = lastNameInput.value;
+  /* El nombre solo cambia al guardar onboarding o Editar perfil.
+     Antes cada navegación lo pisaba con los inputs de onboarding, que en
+     cuenta real quedaban con el demo (Alex Demo): editar el nombre parecía
+     no guardar y ese valor volvía a la pantalla y hasta al servidor. */
 
 
   document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
@@ -1553,7 +1554,7 @@ function applyFilters() {
   });
 
   if(candidates.length === 0){
-    candidates = [{ name:"Sin resultados", gender:"", age:0, discipline:"", level:"", weight:"", dist:"", days:"", intensity:"", pct:0, badge:"self", badgeLabel:"", flagged:false, bio:"No hay perfiles que coincidan con tus filtros seleccionados.", stats:{}, achievements:[], gym:"", photos:[{emoji:"🔍",cap:"Ajusta tus preferencias"}], history:[] }];
+    candidates = [{ empty:true, name:"Sin resultados", gender:"", age:0, discipline:"", level:"", weight:"", dist:"", days:"", intensity:"", pct:0, badge:"self", badgeLabel:"", flagged:false, bio:"No hay perfiles que coincidan con tus filtros seleccionados.", stats:{}, achievements:[], gym:"", photos:[{emoji:"🔍",cap:"Ajusta tus preferencias"}], history:[] }];
   }
   idx = 0;
   renderCard();
@@ -1784,9 +1785,10 @@ function finishSwipe(dir){
   const card = document.getElementById('swipeCard');
   let startX=0, curX=0, dragging=false;
   function pos(e){ return e.touches ? e.touches[0].clientX : e.clientX; }
-  function down(e){ dragging=true; startX=pos(e); card.style.transition='none'; }
+  function emptyCard(){ const c=candidates[idx]; return !c || !c.age || c.empty; }
+  function down(e){ if(emptyCard()){ dragging=false; return; } dragging=true; startX=pos(e); card.style.transition='none'; }
   function move(e){
-    if(!dragging) return;
+    if(!dragging || emptyCard()) return;
     curX = pos(e) - startX;
     card.style.transform = 'translateX('+curX+'px) rotate('+(curX/14)+'deg)';
     document.getElementById('stampLike').style.opacity = Math.max(0, Math.min(1, curX/100));
@@ -2021,15 +2023,17 @@ window.applyFilters=function(){
       &&(currentIntensityFilter==='All'||c.intensity===currentIntensityFilter)
       &&dist<=maxDist;
   });
-  if(!candidates.length)candidates=[{name:'Sin resultados',gender:'',age:0,discipline:'',level:'',weight:'',dist:'',days:'',intensity:'',pct:0,badge:'self',badgeLabel:'',flagged:false,bio:'No hay perfiles que coincidan. Amplía la distancia o ajusta tus preferencias.',stats:{},achievements:[],gym:'',photos:[{emoji:'🔍',cap:'Ajusta tus preferencias'}],history:[]}];
+  if(!candidates.length)candidates=[{empty:true,name:'Sin resultados',gender:'',age:0,discipline:'',level:'',weight:'',dist:'',days:'',intensity:'',pct:0,badge:'self',badgeLabel:'',flagged:false,bio:'No hay perfiles que coincidan. Amplía la distancia o ajusta tus preferencias.',stats:{},achievements:[],gym:'',photos:[{emoji:'🔍',cap:'Ajusta tus preferencias'}],history:[]}];
   idx=0;renderCard();persist();
 };
 const baseRenderCard=window.renderCard;
 window.renderCard=function(){
   baseRenderCard();
-  const empty=!candidates[idx]||!candidates[idx].age;
+  const empty=!candidates[idx]||!candidates[idx].age||candidates[idx].empty;
   $$('#discover .actions button').forEach(b=>b.disabled=empty);
   const link=document.querySelector('#discover .infolink'); if(link) link.style.display=empty?'none':'';
+  const hint=document.querySelector('#discover .hintrow'); if(hint) hint.style.visibility=empty?'hidden':'';
+  const card=$('swipeCard'); if(card) card.classList.toggle('empty-card',empty);
 };
 window.setPhoto=function(i){
   const slides=$$('#slidesWrap .photo-slide'),dots=$$('#dotsRow span');
@@ -2042,7 +2046,8 @@ window.nextPhoto=()=>setPhoto(photoIdx+1);
 window.prevPhoto=()=>setPhoto(photoIdx-1);
 window.finishSwipe=function(dir){
   if(swipeAnimating)return;
-  const c=candidates[idx]; if(!c||!c.age)return;
+  const c=candidates[idx];
+  if(!c||!c.age||c.empty){ const card=$('swipeCard'); if(card){card.style.transition='transform .3s ease';card.style.transform='';} $('stampLike').style.opacity=0; $('stampNope').style.opacity=0; return; }
   if(dir===1&&c.flagged){toast('Este perfil requiere sparring supervisado y verificación adicional antes de conectar.','error');return;}
   swipeAnimating=true;activeCandidateName=c.name;
   const card=$('swipeCard');
@@ -2182,6 +2187,7 @@ window.saveProfileChanges=function(){
   if(calculateAge(dob)<18){toast('La fecha debe indicar mayoría de edad.','error');return;}
   Object.assign(userProfile,{name,lastName:last,bio:$('editBio').value.trim()});
   userProfile.dob=dob;
+  $('inputName').value=name; $('inputLastName').value=last; $('inputDob').value=dob;
   persist();toast('Perfil demo actualizado en este dispositivo.','success');go('my_profile');
 };
 
@@ -3270,6 +3276,10 @@ function applyRowToProfile(row){
   userProfile.roundsCompleted=row.rounds_completed||0;
   userProfile.idSkipped=true; userProfile.demoMode=false;
   if(row.foto_url && typeof safePhotoUrl==='function' && safePhotoUrl(row.foto_url)) userProfile.photos[0]=row.foto_url;
+  /* Formularios en sintonía con la cuenta: nada de valores demo viejos. */
+  var sync=function(id,v){ var el=$(id); if(el) el.value=v||''; };
+  sync('inputName',userProfile.name); sync('inputLastName',userProfile.lastName); sync('inputDob',userProfile.dob);
+  sync('editName',userProfile.name); sync('editLastName',userProfile.lastName); sync('editDob',userProfile.dob);
 }
 function fillOnboardingFromProfile(){
   var set=function(id,v){ var el=$(id); if(el&&v!=null&&v!=='') el.value=v; };
@@ -3498,7 +3508,7 @@ window.applyFilters=function(){
         &&(userPreferences.discipline==='Todas'||c.discipline===userPreferences.discipline)
         &&(currentIntensityFilter==='All'||c.intensity===currentIntensityFilter);
     });
-    if(!candidates.length)candidates=[{name:t('Sin resultados','No results'),gender:'',age:0,discipline:'',level:'',weight:'',dist:'',days:'',intensity:'',pct:0,badge:'self',badgeLabel:'',flagged:false,bio:t('No hay atletas reales que coincidan con tus filtros.','No real athletes match your filters.'),stats:{},achievements:[],gym:'',photos:[{emoji:'🔍',cap:t('Ajusta tus preferencias','Adjust your preferences')}],history:[]}];
+    if(!candidates.length)candidates=[{empty:true,name:t('Sin resultados','No results'),gender:'',age:0,discipline:'',level:'',weight:'',dist:'',days:'',intensity:'',pct:0,badge:'self',badgeLabel:'',flagged:false,bio:t('No hay atletas reales que coincidan con tus filtros.','No real athletes match your filters.'),stats:{},achievements:[],gym:'',photos:[{emoji:'🔍',cap:t('Ajusta tus preferencias','Adjust your preferences')}],history:[]}];
     idx=0; renderCard();
     return;
   }
@@ -3523,7 +3533,8 @@ window.renderCard=function(){
 };
 var baseFinishSwipe=window.finishSwipe;
 window.finishSwipe=function(dir){
-  var c=candidates[idx]; if(!c||!c.age) return;
+  var c=candidates[idx];
+  if(!c||!c.age||c.empty){ var card=$('swipeCard'); if(card){card.style.transition='transform .3s ease';card.style.transform='';} $('stampLike').style.opacity=0; $('stampNope').style.opacity=0; return; }
   /* Desde el perfil completo, conectar actúa sobre ese perfil. */
   var active=document.querySelector('.screen.active');
   if(active&&active.id==='profile'&&activeCandidateName&&c.key!==activeCandidateName&&c.name!==activeCandidateName){
@@ -3612,6 +3623,7 @@ window.saveProfileChanges=async function(){
   if(name.length<2||last.length<2){ toast(t('Completa nombre y apellido.','Enter first and last name.'),'error'); return; }
   if(!dob||calculateAge(dob)<18){ toast(t('La fecha debe indicar mayoría de edad.','Date of birth must show you are 18 or older.'),'error'); return; }
   Object.assign(userProfile,{name:name,lastName:last,dob:dob,bio:$('editBio').value.trim()});
+  $('inputName').value=name; $('inputLastName').value=last; $('inputDob').value=dob;
   try{
     await saveRealProfile();
     toast(t('Perfil guardado en tu cuenta.','Profile saved to your account.'),'success');
