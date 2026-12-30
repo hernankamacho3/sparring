@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="SPARRING v4.4: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Demo sin cuenta también disponible.">
+<meta name="description" content="SPARRING v4.5: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Demo sin cuenta también disponible.">
 <meta name="theme-color" content="#0a0b0d">
-<title>SPARRING v4.4 — Cuenta real + demo · NZ</title>
+<title>SPARRING v4.5 — Cuenta real + demo · NZ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0b0d%22/%3E%3Cpolygon%20points%3D%2220%2C7%2044%2C7%2057%2C20%2057%2C44%2044%2C57%2020%2C57%207%2C44%207%2C20%22%20fill%3D%22none%22%20stroke%3D%22%233a3d42%22%20stroke-width%3D%222.5%22/%3E%3Cpolygon%20points%3D%2215%2C19%2030%2C32%2015%2C45%2015%2C37.5%2021.5%2C32%2015%2C26.5%22%20fill%3D%22%23f2efe9%22/%3E%3Cpolygon%20points%3D%2249%2C19%2034%2C32%2049%2C45%2049%2C37.5%2042.5%2C32%2049%2C26.5%22%20fill%3D%22%23ff4a1f%22/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="SPARRING">
 <meta name="mobile-web-app-capable" content="yes">
@@ -496,7 +496,7 @@ button[disabled]{opacity:.55}
     <button class="secondary" type="button" onclick="openAuth('login')" data-es="Ya tengo cuenta · Iniciar sesión" data-en="I have an account · Log in">Ya tengo cuenta · Iniciar sesión</button>
     <div class="or-row" data-es="o" data-en="or">o</div>
     <button class="secondary demo-entry" type="button" onclick="enterDemoMode()" data-es="Entrar a la demo (sin cuenta)" data-en="Enter the demo (no account)">Entrar a la demo (sin cuenta)</button>
-    <p class="sub" style="font-size:13px" data-es="v4.4 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado." data-en="v4.4 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. No ID document for now: unverified profile.">v4.4 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado.</p>
+    <p class="sub" style="font-size:13px" data-es="v4.5 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado." data-en="v4.5 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. No ID document for now: unverified profile.">v4.5 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado.</p>
   </div>
   <div class="hero-foot">Auckland · Aotearoa New Zealand</div>
 </section>
@@ -505,7 +505,7 @@ button[disabled]{opacity:.55}
 <section id="auth" class="screen">
   <button onclick="go('welcome')" style="background:none;color:#aaa;padding:0">← Volver</button>
   <div class="logo">SPARRING</div>
-  <div class="tag" data-es="Cuenta real · v4.4" data-en="Real account · v4.4">Cuenta real · v4.4</div>
+  <div class="tag" data-es="Cuenta real · v4.5" data-en="Real account · v4.5">Cuenta real · v4.5</div>
 
   <div id="authMain">
     <div class="auth-tabs" role="tablist">
@@ -3374,6 +3374,9 @@ async function saveRealProfile(){
 async function enterRealApp(){
   await loadOwnProfile();
   refreshSessionBox(); refreshModeTexts();
+  /* Limpiar ya la lista demo que quedó en la pestaña Matches desde el
+     arranque, para que al entrar no se vea ni un instante. */
+  renderMatches();
   if(profileRow){ go('discover'); }
   else{ fillOnboardingFromProfile(); go('p1'); }
 }
@@ -3572,17 +3575,28 @@ window.renderProfile=function(){
 };
 var baseRenderMatches=window.renderMatches;
 window.renderMatches=function(){
-  baseRenderMatches();
-  var box=$('dynamicMatches'); if(!box) return;
   var histTitle=[].slice.call(document.querySelectorAll('#matches_tab h2')).find(function(el){return el.textContent.indexOf('Historial')>=0||el.textContent.indexOf('History')>=0;});
   var histList=document.querySelector('#matches_tab .hist-list');
   if(!isReal()){
+    baseRenderMatches();
+    var demoBox=$('dynamicMatches'); if(!demoBox) return;
     if(histTitle) histTitle.style.display='';
     if(histList) histList.style.display='';
-    box.innerHTML='<div class="match-section">'+t('Matches demo','Demo matches')+'</div>'+box.innerHTML;
-    bindMatchItems(box);
+    demoBox.innerHTML='<div class="match-section">'+t('Matches demo','Demo matches')+'</div>'+demoBox.innerHTML;
+    bindMatchItems(demoBox);
     return;
   }
+  /* Cuenta real: nunca pintar primero la lista demo para reemplazarla
+     después; ese paso intermedio se alcanzaba a ver un instante al
+     entrar a Matches. Se crea la caja (y se ocultan los perfiles demo
+     fijos del HTML) sin pasar por el render demo. */
+  var box=$('dynamicMatches');
+  if(!box){
+    box=document.createElement('div'); box.id='dynamicMatches';
+    if(histTitle&&histTitle.parentNode) histTitle.parentNode.insertBefore(box,histTitle);
+    else $('matches_tab').appendChild(box);
+  }
+  [].slice.call(document.querySelectorAll('#matches_tab > .match-item')).forEach(function(el){ el.style.display='none'; });
   if(histTitle) histTitle.style.display='none';
   if(histList) histList.style.display='none';
   var html='';
@@ -3634,6 +3648,10 @@ window.saveProfileChanges=async function(){
 };
 var baseGo=window.go;
 window.go=function(id){
+  /* Matches se renderiza ANTES de activar la pantalla: si se activa
+     primero, el contenido anterior (demo) se alcanza a ver un instante
+     antes de que el render real lo reemplace. */
+  if(id==='matches_tab') renderMatches();
   baseGo(id);
   if(id==='discover'&&isReal()) loadDiscoverReal(false);
   if(id==='matches_tab'&&isReal()) loadRealSocial(false);
