@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="SPARRING v4.6: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Demo sin cuenta también disponible.">
+<meta name="description" content="SPARRING v4.7: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Demo sin cuenta también disponible.">
 <meta name="theme-color" content="#0a0b0d">
-<title>SPARRING v4.6 — Cuenta real + demo · NZ</title>
+<title>SPARRING v4.7 — Cuenta real + demo · NZ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0b0d%22/%3E%3Cpolygon%20points%3D%2220%2C7%2044%2C7%2057%2C20%2057%2C44%2044%2C57%2020%2C57%207%2C44%207%2C20%22%20fill%3D%22none%22%20stroke%3D%22%233a3d42%22%20stroke-width%3D%222.5%22/%3E%3Cpolygon%20points%3D%2215%2C19%2030%2C32%2015%2C45%2015%2C37.5%2021.5%2C32%2015%2C26.5%22%20fill%3D%22%23f2efe9%22/%3E%3Cpolygon%20points%3D%2249%2C19%2034%2C32%2049%2C45%2049%2C37.5%2042.5%2C32%2049%2C26.5%22%20fill%3D%22%23ff4a1f%22/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="SPARRING">
 <meta name="mobile-web-app-capable" content="yes">
@@ -480,6 +480,21 @@ button[disabled]{opacity:.55}
 .dir-link:active{background:rgba(242,239,233,.09)}
 .dir-note{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:16px;color:var(--bone-dim);font-size:13px;line-height:1.6}
 .dir-note b{color:var(--bone)}
+/* --- v4.7 · selector de gimnasio verificado en Organizar sesión --- */
+.gym-info{border:1px solid var(--line-strong);border-radius:10px;background:linear-gradient(165deg,var(--carbon-3),var(--carbon-2));margin-top:12px;text-align:left}
+.gym-info summary{cursor:pointer;list-style:none;padding:13px 14px;display:flex;align-items:center;gap:10px}
+.gym-info summary::-webkit-details-marker{display:none}
+.gym-info .gi-pin{color:var(--pounamu);flex:none;display:grid;place-items:center}
+.gym-info .gi-head{flex:1;min-width:0}
+.gym-info .gi-name{font-family:var(--display);font-stretch:112%;font-weight:850;font-style:italic;font-size:16px;line-height:1.15;text-transform:uppercase;color:var(--bone)}
+.gym-info .gi-sub{color:var(--bone-dim);font-size:12.5px;margin-top:2px}
+.gym-info .gi-chev{color:var(--bone-faint);font-size:15px;flex:none;transition:transform .15s ease}
+.gym-info[open ] .gi-chev{transform:rotate(180deg)}
+.gym-info .gi-body{padding:0 14px 14px;border-top:1px solid var(--line)}
+.gym-info .gi-body .dir-meta{margin-top:12px}
+.gym-info .gi-note{color:var(--gold);font-size:12.5px;line-height:1.5;margin-top:12px}
+.session-card .gym-info{margin-top:12px}
+#waitingGymBox .gym-info,#confirmedGymBox .gym-info{margin-top:16px}
 </style>
 </head>
 <body>
@@ -520,7 +535,7 @@ button[disabled]{opacity:.55}
     <button class="secondary" type="button" onclick="openAuth('login')" data-es="Ya tengo cuenta · Iniciar sesión" data-en="I have an account · Log in">Ya tengo cuenta · Iniciar sesión</button>
     <div class="or-row" data-es="o" data-en="or">o</div>
     <button class="secondary demo-entry" type="button" onclick="enterDemoMode()" data-es="Entrar a la demo (sin cuenta)" data-en="Enter the demo (no account)">Entrar a la demo (sin cuenta)</button>
-    <p class="sub" style="font-size:13px" data-es="v4.6 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado." data-en="v4.6 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. No ID document for now: unverified profile.">v4.6 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado.</p>
+    <p class="sub" style="font-size:13px" data-es="v4.7 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado." data-en="v4.7 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. No ID document for now: unverified profile.">v4.7 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado.</p>
   </div>
   <div class="hero-foot">Auckland · Aotearoa New Zealand</div>
 </section>
@@ -529,7 +544,7 @@ button[disabled]{opacity:.55}
 <section id="auth" class="screen">
   <button onclick="go('welcome')" style="background:none;color:#aaa;padding:0">← Volver</button>
   <div class="logo">SPARRING</div>
-  <div class="tag" data-es="Cuenta real · v4.6" data-en="Real account · v4.6">Cuenta real · v4.6</div>
+  <div class="tag" data-es="Cuenta real · v4.7" data-en="Real account · v4.7">Cuenta real · v4.7</div>
 
   <div id="authMain">
     <div class="auth-tabs" role="tablist">
@@ -1110,9 +1125,11 @@ button[disabled]{opacity:.55}
   <div class="field"><label id="sessionTimeLabel">HORA</label><input id="sessionTime" type="time" value="18:30"></div>
   <div class="field">
     <label id="sessionLocationLabel">LUGAR</label>
-    <input id="sessionLocation" list="sessionPlaces" value="Gimnasio Verificado — Auckland" autocomplete="off">
-    <datalist id="sessionPlaces"><option value="Gimnasio Verificado — Auckland"></option><option value="Mi gimnasio"></option><option value="Gimnasio del compañero"></option></datalist>
+    <select id="sessionGymSelect" onchange="onSessionGymChange()" aria-label="Gimnasio verificado / Verified gym"></select>
+    <input id="sessionLocation" value="" autocomplete="off" style="display:none;margin-top:10px">
+    <div id="sessionGymPreview"></div>
     <div class="recommend" id="sessionRecommend">✓ RECOMENDADO PARA PRIMEROS ENCUENTROS</div>
+    <p class="hint" id="sessionGymNote" style="margin-top:8px"></p>
   </div>
   <div class="field"><label>ROUNDS</label><select id="sessionRounds"><option>4 × 3 min</option><option>3 × 3 min</option><option>5 × 3 min</option></select></div>
   <p class="hint" id="sessionNote" style="margin-bottom:14px"></p>
@@ -1124,13 +1141,14 @@ button[disabled]{opacity:.55}
   <div class="pulse" id="waitingIcon">⏳</div>
   <h2 id="waitingTitle">Esperando compañero</h2>
   <p class="sub" id="waitingSub">Has propuesto Jueves 18:30. Ambos debéis confirmar para bloquear la sesión.</p>
+  <div id="waitingGymBox"></div>
   <div class="stack" style="margin-top:24px">
     <button class="secondary" id="waitingChatBtn" onclick="go('chat')">Volver al chat</button>
     <button class="secondary" id="waitingMatchesBtn" onclick="go('matches_tab')">Ver mis matches</button>
   </div>
 </section>
 
-<section id="confirmed" class="screen center"><div class="pulse">✅</div><div><span class="flow-badge demo" id="confirmedFlowBadge">Demo</span></div><h2 id="confirmedTitle">¡Sesión confirmada!</h2><p class="sub" id="confirmedSub">Jue 18:30 · Gimnasio Verificado · 4×3 min · Técnico</p><div class="checklist" id="confirmedChecklist"><div class="check">🥊 Traer protector bucal y vendas</div><div class="check">🤝 Intensidad acordada: Técnico / Suave</div><div class="check">🛡️ Entrenador en el recinto</div></div><button class="primary" id="confirmedBtn" style="margin-top:22px" onclick="go('rating')">Ya entrenamos — Valorar sesión</button><button class="secondary" id="confirmedChatBtn" style="margin-top:10px" onclick="go('chat')">Volver al chat</button></section>
+<section id="confirmed" class="screen center"><div class="pulse">✅</div><div><span class="flow-badge demo" id="confirmedFlowBadge">Demo</span></div><h2 id="confirmedTitle">¡Sesión confirmada!</h2><p class="sub" id="confirmedSub">Jue 18:30 · Gimnasio Verificado · 4×3 min · Técnico</p><div id="confirmedGymBox"></div><div class="checklist" id="confirmedChecklist"><div class="check">🥊 Traer protector bucal y vendas</div><div class="check">🤝 Intensidad acordada: Técnico / Suave</div><div class="check">🛡️ Entrenador en el recinto</div></div><button class="primary" id="confirmedBtn" style="margin-top:22px" onclick="go('rating')">Ya entrenamos — Valorar sesión</button><button class="secondary" id="confirmedChatBtn" style="margin-top:10px" onclick="go('chat')">Volver al chat</button></section>
 
 <!-- RATING SCREEN -->
 <section id="rating" class="screen">
@@ -2461,6 +2479,184 @@ if(lang==='en') window.setLang('en');
 })();
 </script>
 <script>
+/* SPARRING v4.7 — gimnasios verificados del directorio (16, relevados el
+   30-12-2026) como lugar elegible al organizar una sesión. Sin gimnasios
+   aliados todavía: elegir uno NO reserva nada; hay que contactar al
+   gimnasio directamente. La propuesta guarda el lugar como texto
+   "Nombre — Barrio" en sessions.location; la otra persona ve la tarjeta
+   tocable con dirección, disciplina, estado de sparring y enlaces. */
+(function(){
+'use strict';
+function lang(){ return document.documentElement.lang==='en'?'en':'es'; }
+function t(es,en){ return lang()==='en'?en:es; }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var SPAR_LABEL={yes:['Sparring / abierto publicado','Published sparring / open training'],
+  restricted:['Sparring restringido','Restricted sparring'],
+  unknown:['Sparring sin verificar','Sparring not verified']};
+var GYMS=[
+{n:'City Kickboxing',cat:'mma',disc:['Kickboxing / MMA','Kickboxing / MMA'],sub:'Morningside',
+ addr:['1 Gordon Road, Morningside, Auckland 1025','1 Gordon Road, Morningside, Auckland 1025'],
+ spar:'yes',note:['Clase «Kick Sparr» de sparring de Muay Thai kickboxing, para avanzados y principiantes, según la descripción pública del gimnasio.','“Kick Sparr” Muay Thai kickboxing sparring class, for advanced and beginners, per the gym’s public description.'],
+ url:'http://www.citykickboxing.net.nz/',link:['Sitio oficial','Official site'],src:['Fuente: sitio oficial','Source: official site']},
+{n:'Kings Academy',cat:'mma',disc:['Muay Thai · también boxeo, kickboxing, MMA y BJJ','Muay Thai · also boxing, kickboxing, MMA and BJJ'],sub:'Auckland CBD',
+ addr:['60 Airedale Street, Auckland CBD, Auckland 1010 (Level 5 según fuentes secundarias)','60 Airedale Street, Auckland CBD, Auckland 1010 (Level 5 per secondary sources)'],
+ plain:'60 Airedale Street, Auckland CBD, Auckland 1010',
+ spar:'yes',note:['El sparring tiene su lugar en el horario y hay clase «Kickboxing Sparring», según fuentes secundarias; el sitio oficial no se pudo leer (pantalla anti-robot).','Sparring has its own place on the timetable, with a “Kickboxing Sparring” class, per secondary sources; the official site could not be read (anti-bot screen).'],
+ url:'https://www.kingsacademy.club/',link:['Sitio oficial','Official site'],src:['Fuente: ficha pública y fuentes secundarias','Source: public listing and secondary sources']},
+{n:'Auckland MMA',cat:'mma',disc:['MMA','MMA'],sub:'Pakuranga Heights',
+ addr:['56A Ben Lomond Crescent, Pakuranga Heights, Auckland 2010','56A Ben Lomond Crescent, Pakuranga Heights, Auckland 2010'],
+ spar:'yes',note:['Horario oficial con Fighters MMA Sparring, Kickboxing Sparring y Open Mat NoGi. Su sitio dice «Pakuranga»; la ficha pública, «Pakuranga Heights».','Official timetable with Fighters MMA Sparring, Kickboxing Sparring and Open Mat NoGi. Its site says “Pakuranga”; the public listing says “Pakuranga Heights”.'],
+ url:'https://aucklandmma.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: sitio oficial','Source: official site']},
+{n:'Unity MMA',cat:'mma',disc:['MMA','MMA'],sub:'Rosedale / Albany',
+ addr:['19B William Pickering Drive, Rosedale, Auckland 0632','19B William Pickering Drive, Rosedale, Auckland 0632'],
+ spar:'yes',note:['Sparring opcional y supervisado según su sitio; además «Member Open Gym» para miembros y open mat de BJJ publicado.','Optional, supervised sparring per its site; plus “Member Open Gym” for members and a published BJJ open mat.'],
+ url:'http://unitymma.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: sitio oficial','Source: official site']},
+{n:'Urban Sport Gym',cat:'muaythai',disc:['Muay Thai · también BJJ y MMA','Muay Thai · also BJJ and MMA'],sub:'Birkenhead',
+ addr:['62 Mokoia Rd (Rear Unit), Birkenhead, Auckland 0626','62 Mokoia Rd (Rear Unit), Birkenhead, Auckland 0626'],
+ spar:'restricted',note:['«Urban Fight Team»: clases solo para peleadores, con sparring, solo por invitación.','“Urban Fight Team”: fighters-only classes with sparring, by invitation only.'],
+ url:'https://urbansport.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: sitio oficial','Source: official site']},
+{n:'JAI Thai Boxing Gym',cat:'muaythai',disc:['Muay Thai','Muay Thai'],sub:'Auckland CBD',
+ addr:['76 Anzac Avenue, Auckland CBD, Auckland 1010','76 Anzac Avenue, Auckland CBD, Auckland 1010'],
+ spar:'restricted',note:['Clase «Sparring» controlada y supervisada: requiere aprobación de un entrenador y equipo propio. Las membresías Silver/Gold incluyen Open Gym.','Controlled, supervised “Sparring” class: coach approval and your own gear required. Silver/Gold memberships include Open Gym.'],
+ url:'https://www.jaithaiboxing.com/',link:['Sitio oficial','Official site'],src:['Fuente: sitio oficial','Source: official site']},
+{n:'Team Hardcore Thaiboxing',cat:'muaythai',disc:['Muay Thai','Muay Thai'],sub:'',
+ addr:['34B Monmouth St, Auckland 1021','34B Monmouth St, Auckland 1021'],
+ spar:'yes',note:['«Sparring» y «Fighters class» entre las ofertas públicas de su ficha. Barrio sin verificar.','“Sparring” and “Fighters class” among its public listing’s offerings. Suburb not verified.'],
+ url:'https://www.teamhardcorethaiboxing.com/',link:['Sitio oficial','Official site'],src:['Fuente: ficha pública y sitio oficial','Source: public listing and official site']},
+{n:'Paramount Muay Thai Gym',cat:'muaythai',disc:['Muay Thai','Muay Thai'],sub:'Manurewa',
+ addr:['Level 1, 19/185 Great South Road, Manurewa, Auckland 2102','Level 1, 19/185 Great South Road, Manurewa, Auckland 2102'],
+ spar:'unknown',note:['Hay clase «Fighters Only» por invitación/aprobación, pero no se verificó una clase de sparring como tal.','There is an invitation/approval-only “Fighters Only” class, but no sparring class as such was verified.'],
+ url:'https://www.paramountmuaythaigym.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: ficha pública','Source: public listing']},
+{n:'Balmoral Lee Gar Gym',cat:'muaythai',disc:['Muay Thai · también kickboxing, boxeo, wrestling y BJJ','Muay Thai · also kickboxing, boxing, wrestling and BJJ'],sub:'Balmoral',
+ addr:['2/345 Sandringham Rd, Auckland 1025','2/345 Sandringham Rd, Auckland 1025'],
+ spar:'yes',note:['«Sparring» entre sus ofertas públicas; «Fighters Class» solo por invitación. Sin sitio web propio verificado.','“Sparring” among its public offerings; “Fighters Class” by invitation only. No verified website of its own.'],
+ url:'https://www.facebook.com/balmoralleegargym',link:['Facebook','Facebook'],src:['Fuente: ficha pública','Source: public listing']},
+{n:'Boxing Central',cat:'boxeo',disc:['Boxeo','Boxing'],sub:'Eden Terrace',
+ addr:['143 Newton Road, Eden Terrace, Auckland','143 Newton Road, Eden Terrace, Auckland'],
+ spar:'unknown',note:['No se verificó sparring ni entrenamiento abierto en fuentes públicas. Eso no significa que no lo ofrezca: consultá directamente.','No sparring or open training was verified in public sources. That does not mean it is not offered: ask the gym directly.'],
+ url:'https://boxingcentral.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: sitio oficial','Source: official site']},
+{n:'The Foundry Boxing Club',cat:'boxeo',disc:['Boxeo','Boxing'],sub:'Grey Lynn',
+ addr:['299 Great North Road, Grey Lynn, Auckland 1021','299 Great North Road, Grey Lynn, Auckland 1021'],
+ spar:'restricted',note:['Sábado «Novice Sparring» (consultar con los entrenadores) y «Fighters Sparring» solo por invitación, según su horario oficial.','Saturday “Novice Sparring” (check with the coaches) and invitation-only “Fighters Sparring”, per its official timetable.'],
+ url:'https://www.thefoundryboxingclub.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: sitio oficial','Source: official site']},
+{n:'Underground Boxing',cat:'boxeo',disc:['Boxeo','Boxing'],sub:'Auckland CBD',
+ addr:['2 Princes St, Auckland CBD, Auckland 1010','2 Princes St, Auckland CBD, Auckland 1010'],
+ spar:'yes',note:['«Sparring sessions» entre las ofertas públicas de su ficha.','“Sparring sessions” among its public listing’s offerings.'],
+ url:'https://undergroundboxing.merlin.site/',link:['Sitio oficial','Official site'],src:['Fuente: ficha pública','Source: public listing']},
+{n:'Cornerstone Brazilian Jiu Jitsu',cat:'bjj',disc:['BJJ','BJJ'],sub:'Northcote',
+ addr:['88 College Road, Northcote, Auckland 0627','88 College Road, Northcote, Auckland 0627'],
+ spar:'yes',note:['«Open mat» entre sus ofertas públicas; open mats publicados en su Instagram.','“Open mat” among its public offerings; open mats posted on its Instagram.'],
+ url:'https://csbjj.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: sitio oficial y ficha pública','Source: official site and public listing']},
+{n:'Syzygy BJJ',cat:'bjj',disc:['BJJ','BJJ'],sub:'Glenfield',
+ addr:['127 Sunnybrae Road, Glenfield, Auckland 0627','127 Sunnybrae Road, Glenfield, Auckland 0627'],
+ spar:'yes',note:['Open Mat jueves y sábado según el horario publicado (fuente secundaria que cita el timetable oficial).','Open Mat on Thursday and Saturday per the published timetable (secondary source citing the official timetable).'],
+ url:'http://www.syzygybjj.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: ficha pública y fuente secundaria','Source: public listing and secondary source']},
+{n:'DS Team Jiu Jitsu New Zealand',cat:'bjj',disc:['BJJ','BJJ'],sub:'Newmarket',
+ addr:['44 Broadway, Newmarket, Auckland 1023','44 Broadway, Newmarket, Auckland 1023'],
+ spar:'yes',note:['«Open mat» entre las ofertas públicas de su ficha (no se vio en la home oficial leída).','“Open mat” among its public listing’s offerings (not seen on the official home page read).'],
+ url:'https://www.dsjiujitsuschool.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: ficha pública y sitio oficial','Source: public listing and official site']},
+{n:'Coast Academy Albany',cat:'bjj',disc:['BJJ','BJJ'],sub:'Albany',
+ addr:['Unit G03/7 Rose Garden Ln, Albany, Auckland 0632','Unit G03/7 Rose Garden Ln, Albany, Auckland 0632'],
+ spar:'yes',note:['«Open mat» entre sus ofertas públicas y en su horario publicado. Su sitio escribe la dirección como «3/7 Rose Garden Lane».','“Open mat” among its public offerings and in its published timetable. Its site writes the address as “3/7 Rose Garden Lane”.'],
+ url:'http://www.coastacademy.co.nz/',link:['Sitio oficial','Official site'],src:['Fuente: sitio oficial y ficha pública','Source: official site and public listing']}
+];
+var CATS=[['mma','MMA / Kickboxing','MMA / Kickboxing'],['muaythai','Muay Thai','Muay Thai'],
+          ['boxeo','Boxeo','Boxing'],['bjj','BJJ','BJJ']];
+function gymLabel(g){ return g.sub ? g.n+' — '+g.sub : g.n; }
+window.gymFromLocation=function(location){
+  var loc=String(location||'').trim(); if(!loc) return null;
+  for(var i=0;i<GYMS.length;i++){
+    if(loc===GYMS[i].n||loc.indexOf(GYMS[i].n+' —')===0||loc.indexOf(GYMS[i].n+' -')===0)
+      return GYMS[i];
+  }
+  return null;
+};
+window.gymInfoCardHtml=function(g,open){
+  if(!g) return '';
+  var li=lang()==='en'?1:0;
+  var maps='https://www.google.com/maps/search/?api=1&query='
+    +encodeURIComponent(g.n+', '+(g.plain||g.addr[1]));
+  var sub=[g.disc[li].split(' · ')[0],g.sub].filter(Boolean).join(' · ');
+  return '<details class="gym-info"'+(open?' open':'')+'>'
+    +'<summary><span class="gi-pin" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>'
+    +'<span class="gi-head"><span class="gi-name">'+esc(g.n)+'</span>'
+    +'<span class="gi-sub" style="display:block">'+esc(sub)+' · '
+    +t('Tocá para ver dónde queda','Tap to see where it is')+'</span></span>'
+    +'<span class="gi-chev" aria-hidden="true">▾</span></summary>'
+    +'<div class="gi-body">'
+    +'<div class="dir-meta"><span class="dir-disc">'+esc(g.disc[li])+'</span>'
+    +(g.sub?'<span>'+esc(g.sub)+'</span>':'')+'</div>'
+    +'<div class="dir-addr">'+esc(g.addr[li])+'</div>'
+    +'<div class="dir-spar"><span class="dir-dot '+g.spar+'" aria-hidden="true"></span><p><b>'
+    +esc(SPAR_LABEL[g.spar][li])+'</b> · '+esc(g.note[li])+'</p></div>'
+    +'<p class="gi-note">'+t('Elegir este gimnasio no es una reserva: Sparring todavía no tiene gimnasios aliados ni cobra. Contacten al gimnasio directamente y confirmen horario y condiciones antes de ir. Datos verificados el 30 de diciembre de 2026; los horarios cambian.',
+      'Choosing this gym is not a booking: Sparring has no partner gyms yet and does not charge. Contact the gym directly and confirm times and conditions before going. Details verified on 30 December 2026; timetables change.')+'</p>'
+    +'<div class="dir-foot"><span class="dir-src">'+esc(g.src[li])+'</span>'
+    +'<span style="display:flex;gap:8px;flex-wrap:wrap">'
+    +'<a class="dir-link" href="'+esc(g.url)+'" target="_blank" rel="noopener">'+esc(g.link[li])+' ↗</a>'
+    +'<a class="dir-link" href="'+esc(maps)+'" target="_blank" rel="noopener">'+t('Cómo llegar','Directions')+' ↗</a>'
+    +'</span></div></div></details>';
+};
+window.fillGymBoxes=function(location){
+  var html=window.gymInfoCardHtml(window.gymFromLocation(location),true);
+  ['waitingGymBox','confirmedGymBox'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.innerHTML=html;
+  });
+};
+/* --- Selector en Organizar sesión --- */
+function buildOptions(sel,keep){
+  var li=lang()==='en'?1:0, html='';
+  html+='<option value="">'+t('Elegí un gimnasio verificado…','Choose a verified gym…')+'</option>';
+  CATS.forEach(function(cat){
+    html+='<optgroup label="'+esc(cat[1+li])+'">';
+    GYMS.filter(function(g){return g.cat===cat[0];}).forEach(function(g){
+      html+='<option value="'+esc(g.n)+'">'+esc(gymLabel(g))+' · '+esc(g.disc[li].split(' · ')[0])+'</option>';
+    });
+    html+='</optgroup>';
+  });
+  html+='<option value="__custom__">'+t('Otro lugar (escribir)…','Another place (type it)…')+'</option>';
+  sel.innerHTML=html;
+  sel.value=keep||'';
+  if(sel.value!==(keep||'')) sel.value='';
+}
+window.refreshGymPicker=function(){
+  var sel=document.getElementById('sessionGymSelect'); if(!sel) return;
+  buildOptions(sel,sel.value);
+  var input=document.getElementById('sessionLocation');
+  if(input) input.placeholder=t('Escribí el lugar (ej.: mi gimnasio, dirección…)','Type the place (e.g. my gym, address…)');
+  var note=document.getElementById('sessionGymNote');
+  if(note) note.textContent=t(
+    'Los 16 gimnasios del directorio, verificados el 30 de diciembre de 2026. Tu compañero va a poder tocar el gimnasio elegido y ver dónde queda. Elegirlo no reserva nada: hay que contactar al gimnasio directamente.',
+    'The 16 directory gyms, verified on 30 December 2026. Your partner will be able to tap the chosen gym and see where it is. Choosing it books nothing: contact the gym directly.');
+  syncPicker(false);
+};
+function syncPicker(focusCustom){
+  var sel=document.getElementById('sessionGymSelect');
+  var input=document.getElementById('sessionLocation');
+  var preview=document.getElementById('sessionGymPreview');
+  if(!sel||!input) return;
+  if(sel.value==='__custom__'){
+    input.style.display='';
+    if(preview) preview.innerHTML='';
+    if(focusCustom) input.focus();
+    return;
+  }
+  input.style.display='none';
+  var g=GYMS.filter(function(x){return x.n===sel.value;})[0]||null;
+  input.value=g?gymLabel(g):'';
+  if(preview) preview.innerHTML=g?window.gymInfoCardHtml(g,true):'';
+}
+window.onSessionGymChange=function(){
+  var sel=document.getElementById('sessionGymSelect');
+  var input=document.getElementById('sessionLocation');
+  if(sel&&sel.value==='__custom__'&&input&&window.gymFromLocation(input.value)) input.value='';
+  syncPicker(true);
+};
+window.refreshGymPicker();
+})();
+</script>
+<script>
 /* SPARRING v4.3 — cuenta real (email + contraseña) + perfil en perfiles_atletas.
    Sin SDK externo: acceso al backend con fetch directo a sus APIs
    Auth (/auth/v1), datos (/rest/v1), RPC y fotos (/storage/v1),
@@ -2909,8 +3105,7 @@ function refreshModeTexts(){
 function refreshDiscoverBadge(){
   var badge=document.querySelector('.demo-badge');
   if(badge){
-    if(isReal() && realDiscoverState==='real') badge.textContent=t('ATLETAS REALES','REAL ATHLETES');
-    else if(isReal()) badge.textContent=t('PERFILES DEMO · AÚN SIN ATLETAS REALES','DEMO PROFILES · NO REAL ATHLETES YET');
+    if(isReal()) badge.textContent=t('ATLETAS REALES','REAL ATHLETES');
     else badge.textContent=t('PERFILES DE DEMOSTRACIÓN','DEMO PROFILES');
   }
   var banner=$('discoverBanner');
@@ -2918,8 +3113,8 @@ function refreshDiscoverBadge(){
     var show=isReal() && realDiscoverState==='fallback';
     banner.classList.toggle('show',!!show);
     if(show) banner.textContent=t(
-      'Todavía no hay atletas reales para mostrar. Estos perfiles son de demostración (Demo): conectar muestra el flujo completo en modo demo y no crea un match real.',
-      'There are no real athletes to show yet. These are demo profiles: connecting shows the full flow in demo mode and does not create a real match.');
+      'Todavía no hay atletas reales para mostrar. Cuando se sumen atletas a Sparring, van a aparecer acá.',
+      'There are no real athletes to show yet. When athletes join Sparring, they will appear here.');
   }
 }
 function refreshSessionBox(){
@@ -3497,9 +3692,13 @@ async function saveRealProfile(){
 async function enterRealApp(){
   await loadOwnProfile();
   refreshSessionBox(); refreshModeTexts();
-  /* Limpiar ya la lista demo que quedó en la pestaña Matches desde el
-     arranque, para que al entrar no se vea ni un instante. */
+  /* Limpiar ya todo rastro demo del DOM (Matches y mazo de Descubrir)
+     y dejar pintados los estados reales de carga ANTES de mostrar
+     cualquier pestaña: en cuenta real no se ven perfiles demo ni un
+     instante, ni como estado inicial ni intermedio. */
   renderMatches();
+  loadDiscoverReal(false);
+  applyFilters();
   if(profileRow){ go('discover'); }
   else{ fillOnboardingFromProfile(); go('p1'); }
 }
@@ -3569,6 +3768,7 @@ async function loadDiscoverReal(force){
   if(realDiscoverState==='loading') return;
   if(!force && realDiscoverState!=='idle' && Date.now()-realDiscoverAt<60000) return;
   realDiscoverState='loading';
+  refreshDiscoverBadge(); applyFilters();
   try{
     var res=await api.from('perfiles_publicos').select('*').limit(50);
     if(res.error) throw res.error;
@@ -3622,8 +3822,27 @@ window.skipIdVerification=async function(fromPrefs){
 var baseRefreshVerify=window.refreshVerifyScreen;
 window.refreshVerifyScreen=function(){ if(baseRefreshVerify) baseRefreshVerify(); refreshModeTexts(); };
 
+function realStateCard(){
+  var loading=realDiscoverState==='idle'||realDiscoverState==='loading';
+  return {empty:true,
+    name:loading?t('Cargando atletas…','Loading athletes…'):t('Sin resultados','No results'),
+    gender:'',age:0,
+    discipline:loading?t('Buscando atletas reales','Looking for real athletes')
+                      :t('Todavía no hay atletas reales para mostrar','No real athletes to show yet'),
+    level:'',weight:'',dist:'',days:'',intensity:'',pct:0,badge:'',badgeLabel:'',
+    flagged:false,bio:'',stats:{},achievements:[],gym:'',
+    photos:[{emoji:loading?'⏳':'🔍',
+             cap:loading?t('Un momento','One moment'):t('Volvé a intentarlo más tarde','Check back later')}],
+    history:[]};
+}
 var baseApplyFilters=window.applyFilters;
 window.applyFilters=function(){
+  if(isReal()&&!(realDiscoverState==='real'&&realCandidates.length)){
+    /* Cuenta real sin atletas cargados todavía (o sin atletas aún):
+       estado de carga/vacío real. Nunca el mazo demo, ni un instante. */
+    candidates=[realStateCard()]; idx=0; renderCard();
+    return;
+  }
   if(isReal()&&realDiscoverState==='real'&&realCandidates.length){
     var maxDist=parseInt(($('prefDistance')||{}).value||userPreferences.distance||10,10);
     userPreferences.distance=maxDist;
@@ -3725,7 +3944,7 @@ window.renderMatches=function(){
   var html='';
   if(serverUpdateMissing) html+='<div class="server-warn">⚠️ '+esc(serverUpdateText(t('Los intereses y matches reales se activan al aplicarla.','Real interests and matches turn on once it is applied.')))+'</div>';
   html+='<div class="match-section">'+t('Matches reales','Real matches')+'</div>';
-  if(realMatchesState==='loading'&&!realMatches.length)
+  if((realMatchesState==='loading'||realMatchesState==='idle')&&!realMatches.length)
     html+='<div class="match-empty">'+t('Cargando tus matches…','Loading your matches…')+'</div>';
   else if(!realMatches.length)
     html+='<div class="match-empty">'+t('Todavía no tenés matches reales. Conectá con un atleta real en Descubrir: si también te acepta, acá aparece el match para chatear.','You have no real matches yet. Connect with a real athlete in Discover: if they accept you too, the match appears here so you can chat.')+'</div>';
@@ -3735,9 +3954,8 @@ window.renderMatches=function(){
   var interests=Object.keys(sentInterests).filter(function(id){ return !matchedIds[id]; });
   if(interests.length)
     html+='<div class="match-section">'+t('Intereses enviados','Interests sent')+'</div>'+interests.map(interestItem).join('');
-  if(demoFlowMatches.length)
-    html+='<div class="match-section">Demo</div>'+demoFlowMatches.map(demoMatchItem).join('')
-      +'<p class="hint">'+t('Los matches demo son simulados y no crean conexiones reales.','Demo matches are simulated and do not create real connections.')+'</p>';
+  /* En cuenta real no se pintan matches demo: quedan solo en la demo
+     sin cuenta. */
   box.innerHTML=html;
   bindMatchItems(box);
   if(realMatchesState==='idle') loadRealSocial(false);
@@ -3771,12 +3989,13 @@ window.saveProfileChanges=async function(){
 };
 var baseGo=window.go;
 window.go=function(id){
-  /* Matches se renderiza ANTES de activar la pantalla: si se activa
-     primero, el contenido anterior (demo) se alcanza a ver un instante
-     antes de que el render real lo reemplace. */
+  /* Descubrir y Matches se renderizan ANTES de activar la pantalla: si
+     se activa primero, el contenido anterior (demo) se alcanza a ver un
+     instante antes de que el render real lo reemplace. En cuenta real
+     el pre-render pinta carga/atletas reales, nunca perfiles demo. */
   if(id==='matches_tab') renderMatches();
+  if(id==='discover'&&isReal()){ loadDiscoverReal(false); applyFilters(); }
   baseGo(id);
-  if(id==='discover'&&isReal()) loadDiscoverReal(false);
   if(id==='matches_tab'&&isReal()) loadRealSocial(false);
   if(id==='chat'&&flowKind==='real'&&currentRealChat){ loadRealChat(); startChatPolling(); }
   if(id==='waiting'&&flowKind==='real') startChatPolling();
@@ -3791,7 +4010,10 @@ window.setLang=function(next){
   baseSetLang(next);
   refreshModeTexts(); refreshFlowTexts();
   var active=document.querySelector('.screen.active');
-  if(active&&active.id==='discover') renderCard();
+  if(active&&active.id==='discover'){
+    if(isReal()&&candidates[idx]&&candidates[idx].empty) applyFilters();
+    else renderCard();
+  }
   if(active&&active.id==='matches_tab') renderMatches();
   if(active&&active.id==='chat') renderChatMessages();
 };
@@ -3878,17 +4100,7 @@ function refreshFlowTexts(){
       ?'Your proposal is sent to your partner; the session is confirmed when they accept it.'
       :'Demo: your simulated partner confirms in a few seconds. Nothing is sent to a server.');
   setText('sessionProposeBtn','Proponer sesión','Propose session');
-  var locInput=$('sessionLocation');
-  if(locInput){
-    var locMap={'Gimnasio Verificado — Auckland':'Verified Gym — Auckland',
-      'Verified Gym — Auckland':'Gimnasio Verificado — Auckland',
-      'Mi gimnasio':'My gym','My gym':'Mi gimnasio',
-      'Gimnasio del compañero':"Partner's gym","Partner's gym":'Gimnasio del compañero'};
-    var want=lang()==='en'
-      ?['Verified Gym — Auckland','My gym',"Partner's gym"]
-      :['Gimnasio Verificado — Auckland','Mi gimnasio','Gimnasio del compañero'];
-    if(locMap[locInput.value]&&want.indexOf(locInput.value)<0) locInput.value=locMap[locInput.value];
-  }
+  if(window.refreshGymPicker) window.refreshGymPicker();
   setText('waitingChatBtn','Volver al chat','Back to chat');
   setText('waitingMatchesBtn','Ver mis matches','See my matches');
   setText('confirmedTitle','¡Sesión confirmada!','Session confirmed!');
@@ -4179,6 +4391,7 @@ function renderChatSessionBox(){
   var latest=realSessions[0];
   if(!latest){ box.innerHTML=''; return; }
   var mine=latest.proposed_by===session.user.id;
+  var gymHtml=window.gymInfoCardHtml?window.gymInfoCardHtml(window.gymFromLocation(latest.location)):'';
   var html='';
   if(latest.status==='proposed'&&!mine){
     html='<div class="session-card pending"><div class="sc-title">📅 '
@@ -4203,6 +4416,11 @@ function renderChatSessionBox(){
   }else if(latest.status==='completed'){
     html='<div class="session-card"><div class="sc-title">📈 '+t('Sesión completada','Session completed')+'</div>'
       +'<div class="sc-sub">'+esc(sessionLine(latest))+'</div></div>';
+  }
+  if(gymHtml&&html){
+    if(html.indexOf('<div class="btn-row">')>=0)
+      html=html.replace('<div class="btn-row">',gymHtml+'<div class="btn-row">');
+    else html=html.replace(/<\/div>$/,gymHtml+'</div>');
   }
   box.innerHTML=html;
 }
@@ -4234,7 +4452,8 @@ window.respondSession=async function(id,status){
 };
 function fillConfirmed(row){
   flowKind='real';
-  if(row){ currentRealSession=row; $('confirmedSub').textContent=sessionLine(row); }
+  if(row){ currentRealSession=row; $('confirmedSub').textContent=sessionLine(row);
+    if(window.fillGymBoxes) window.fillGymBoxes(row.location); }
   refreshFlowTexts();
 }
 function startChatPolling(){
@@ -4351,7 +4570,7 @@ window.proposeSession=async function(){
     toast(t('La sesión debe ser en una fecha y hora futuras.','The session must be at a future date and time.'),'error'); return;
   }
   if(!location){
-    toast(t('Indicá un lugar para la sesión.','Add a place for the session.'),'error'); return;
+    toast(t('Elegí un gimnasio verificado u otro lugar para la sesión.','Choose a verified gym or another place for the session.'),'error'); return;
   }
   if(flowKind==='real'&&currentRealChat){
     var btn=$('sessionProposeBtn'); busy(btn,true,t('Enviando…','Sending…'));
@@ -4366,6 +4585,7 @@ window.proposeSession=async function(){
         partner_id:currentRealChat.partnerId,starts_at:when.toISOString(),
         location:location,rounds:rounds,status:'proposed'};
       realSessions=[currentRealSession].concat(realSessions);
+      if(window.fillGymBoxes) window.fillGymBoxes(location);
       $('waitingIcon').textContent='⏳';
       $('waitingTitle').textContent=t('Esperando a ','Waiting for ')+currentRealChat.name;
       $('waitingSub').textContent=t('Propusiste ','You proposed ')
@@ -4395,6 +4615,7 @@ window.proposeSession=async function(){
     +t('(Demo: tu compañero simulado confirma en unos segundos.)',
        '(Demo: your simulated partner confirms in a few seconds.)');
   $('confirmedSub').textContent=label+' · '+location+' · '+rounds;
+  if(window.fillGymBoxes) window.fillGymBoxes(location);
   refreshFlowTexts();
 };
 
