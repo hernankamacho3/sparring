@@ -557,6 +557,17 @@ button[disabled]{opacity:.55}
     </div>
   </div>
 
+  <div id="authConfirmLink" style="display:none">
+    <h2 id="confirmLinkTitle">Confirmá tu cuenta</h2>
+    <p class="sub" id="confirmLinkText">Tocá el botón para confirmar tu cuenta y entrar a Sparring.</p>
+    <div class="auth-error" id="confirmLinkError" role="alert"></div>
+    <div class="auth-ok" id="confirmLinkOk" role="status"></div>
+    <button class="primary" id="confirmLinkBtn" type="button" style="margin-top:18px" onclick="confirmEmailLink()">Confirmar mi cuenta</button>
+    <div class="stack" style="margin-top:14px">
+      <button class="linklike" type="button" style="text-align:center" onclick="showAuthView('login')" data-es="Ir a iniciar sesión" data-en="Go to log in">Ir a iniciar sesión</button>
+    </div>
+  </div>
+
   <div id="authNewPassword" style="display:none">
     <h2 data-es="Contraseña nueva" data-en="New password">Contraseña nueva</h2>
     <p class="sub" data-es="Elegí una contraseña nueva para tu cuenta." data-en="Choose a new password for your account.">Elegí una contraseña nueva para tu cuenta.</p>
@@ -2339,6 +2350,12 @@ var flowKind='demo'; /* 'demo' | 'real' para match/chat/sesión/confirmada/valor
 var connectBusy=false, chatPollTimer=null;
 var authView='register', pendingEmail='';
 var recoveryAccessToken=null;
+/* Enlace del correo nuevo: apunta a la app con ?token_hash=…&type=…
+   en vez de al verificador del servidor. Abrir la página NO canjea el
+   token (así un escáner de correo que pre-abre enlaces no lo gasta):
+   se canjea recién cuando la persona toca el botón de confirmar o
+   guarda su contraseña nueva. */
+var pendingLinkToken=null, pendingLinkType=null;
 /* El enlace del correo es de un solo uso: al canjearlo queda gastado.
    La sesión que devuelve el canje se guarda como sesión normal y se
    marca «recuperación pendiente», así si Sparring se recarga o se
@@ -2610,8 +2627,11 @@ var api={
     /* Enlace del correo pegado a mano: se intercambia el token sin
        abrir la URL, así el destino del correo no importa. */
     verifyRecovery:async function(tokenHash){
+      return api.auth.verifyTokenHash(tokenHash,'recovery');
+    },
+    verifyTokenHash:async function(tokenHash,type){
       var r=await authRequest('/auth/v1/verify',
-        {body:{type:'recovery',token_hash:tokenHash}});
+        {body:{type:type,token_hash:tokenHash}});
       return {data:r.data||{},error:r.error};
     },
     updateUser:async function(attrs){
@@ -2786,6 +2806,8 @@ function refreshAuthTexts(){
   $('confirmField').style.display=authView==='register'?'block':'none';
   $('pwHint').style.display=authView==='register'?'block':'none';
   $('forgotLink').style.display=authView==='login'?'block':'none';
+  if(authView==='confirm-link'&&typeof refreshConfirmLinkTexts==='function')
+    refreshConfirmLinkTexts();
 }
 window.showAuthView=function(view){
   authView=view;
@@ -2794,6 +2816,7 @@ window.showAuthView=function(view){
   $('authPasteLink').style.display=(view==='login'||view==='recover')?'block':'none';
   $('authHint').style.display=(view==='register'||view==='login')?'block':'none';
   $('authCheckEmail').style.display=view==='check-email'?'block':'none';
+  $('authConfirmLink').style.display=view==='confirm-link'?'block':'none';
   $('authNewPassword').style.display=view==='new-password'?'block':'none';
   hideAuthMsg(); refreshAuthTexts();
 };
@@ -3041,8 +3064,103 @@ async function handlePasteLinkSubmit(ev){
     else fail(authErrorText(error)+(code?' ('+code+')':''));
   }finally{ pasteLinkInFlight=false; busy(btn,false); }
 }
+/* Enlace del correo que aterriza en la app: ?token_hash=…&type=…
+   (también se acepta en el #). Solo se lee; no se canjea al abrir. */
+function emailLinkFromUrl(){
+  var params=new URLSearchParams(location.search||'');
+  if(!params.get('token_hash'))
+    params=new URLSearchParams((location.hash||'').replace(/^#/,''));
+  var token=params.get('token_hash')||'';
+  var type=params.get('type')||'';
+  if(!/^[A-Za-z0-9._~-]{20,}$/.test(token)) return null;
+  if(['recovery','email','signup','magiclink','invite','email_change'].indexOf(type)<0)
+    return null;
+  return {token:token,type:type};
+}
+function cleanEmailLinkUrl(){
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+}
+/* Confirmación y magic link se canjean como type=email. */
+function verifyTypeFor(type){
+  return (type==='signup'||type==='magiclink')?'email':type;
+}
+function isExpiredTokenError(error){
+  var code=(error&&error.code)||'', msg=((error&&error.message)||'').toLowerCase();
+  return code==='otp_expired'||msg.indexOf('invalid or has expired')>=0
+    ||msg.indexOf('token has expired')>=0;
+}
+function refreshConfirmLinkTexts(){
+  if(pendingLinkType==='magiclink'){
+    setText('confirmLinkTitle','Entrá a Sparring','Enter Sparring');
+    setText('confirmLinkText','Tocá el botón para iniciar sesión con el enlace de tu correo.',
+      'Tap the button to log in with the link from your email.');
+    setText('confirmLinkBtn','Iniciar sesión','Log in');
+  }else if(pendingLinkType==='email_change'){
+    setText('confirmLinkTitle','Confirmá tu nuevo correo','Confirm your new email');
+    setText('confirmLinkText','Tocá el botón para confirmar el cambio de correo de tu cuenta.',
+      'Tap the button to confirm the email change for your account.');
+    setText('confirmLinkBtn','Confirmar correo','Confirm email');
+  }else if(pendingLinkType==='invite'){
+    setText('confirmLinkTitle','Aceptá tu invitación','Accept your invitation');
+    setText('confirmLinkText','Tocá el botón para aceptar la invitación y entrar a Sparring.',
+      'Tap the button to accept the invitation and enter Sparring.');
+    setText('confirmLinkBtn','Aceptar invitación','Accept invitation');
+  }else{
+    setText('confirmLinkTitle','Confirmá tu cuenta','Confirm your account');
+    setText('confirmLinkText','Tocá el botón para confirmar tu cuenta y entrar a Sparring.',
+      'Tap the button to confirm your account and enter Sparring.');
+    setText('confirmLinkBtn','Confirmar mi cuenta','Confirm my account');
+  }
+}
+var confirmLinkInFlight=false;
+window.confirmEmailLink=async function(){
+  if(confirmLinkInFlight||!pendingLinkToken) return;
+  var e=$('confirmLinkError'),o=$('confirmLinkOk');
+  e.classList.remove('show'); o.classList.remove('show');
+  var btn=$('confirmLinkBtn'); busy(btn,true,t('Confirmando…','Confirming…'));
+  confirmLinkInFlight=true;
+  try{
+    var res=await api.auth.verifyTokenHash(pendingLinkToken,verifyTypeFor(pendingLinkType));
+    if(res.error) throw res.error;
+    var type=pendingLinkType;
+    pendingLinkToken=null; pendingLinkType=null; cleanEmailLinkUrl();
+    var next=normalizeSession(res.data);
+    if(next){
+      storeSession(next); setMode('real');
+      if(!session.user) session.user=userFromToken(session.access_token);
+      toast(type==='magiclink'
+        ?t('Sesión iniciada.','Signed in.')
+        :t('Cuenta confirmada. Sesión iniciada.','Account confirmed. Signed in.'),'success');
+      await enterRealApp();
+    }else{
+      showAuthView('login');
+      showAuthMsg('ok',t('Listo, quedó confirmado. Ya podés iniciar sesión.',
+        'Done, confirmed. You can now log in.'));
+    }
+  }catch(error){
+    e.textContent=isExpiredTokenError(error)
+      ?t('Ese enlace venció o ya se usó. Si era de confirmación, tu cuenta puede ya estar confirmada: probá iniciar sesión. Si no, pedí un correo nuevo.',
+         'That link expired or was already used. If it was a confirmation link, your account may already be confirmed: try logging in. Otherwise request a new email.')
+      :authErrorText(error);
+    e.classList.add('show');
+  }finally{ confirmLinkInFlight=false; busy(btn,false); refreshConfirmLinkTexts(); }
+};
+/* Canjea el token_hash de recuperación recién al guardar la
+   contraseña (después de validar el formulario, para que un error
+   de tipeo no gaste el enlace). Devuelve el access_token. */
+async function redeemPendingRecoveryLink(){
+  var res=await api.auth.verifyTokenHash(pendingLinkToken,'recovery');
+  if(res.error) throw res.error;
+  var next=normalizeSession(res.data);
+  if(!next||!next.access_token) throw {code:'otp_expired',message:'invalid or has expired'};
+  storeSession(next); markRecoveryPending();
+  pendingLinkToken=null; pendingLinkType=null; cleanEmailLinkUrl();
+  return next.access_token;
+}
+var newPasswordInFlight=false;
 async function handleNewPasswordSubmit(ev){
   ev.preventDefault();
+  if(newPasswordInFlight) return;
   var e=$('newPasswordError'),o=$('newPasswordOk');
   e.classList.remove('show'); o.classList.remove('show');
   var password=$('newPassword').value;
@@ -3054,17 +3172,22 @@ async function handleNewPasswordSubmit(ev){
     e.textContent=t('Las contraseñas no coinciden.','Passwords do not match.');
     e.classList.add('show'); $('newPassword2').focus(); return;
   }
-  if(!recoveryAccessToken&&!session){
+  if(!recoveryAccessToken&&!pendingLinkToken&&!session){
     e.textContent=expiredLinkText(); e.classList.add('show'); return;
   }
   var btn=$('newPasswordSubmit'); busy(btn,true,t('Guardando…','Saving…'));
+  newPasswordInFlight=true;
   try{
+    /* Enlace que aterrizó en la app: canjearlo ahora, no al abrir. */
+    if(!recoveryAccessToken&&pendingLinkToken&&pendingLinkType==='recovery')
+      recoveryAccessToken=await redeemPendingRecoveryLink();
     var res=recoveryAccessToken
       ?await authRequest('/auth/v1/user',
           {method:'PUT',accessToken:recoveryAccessToken,body:{password:password}})
       :await api.auth.updateUser({password:password});
     if(res.error) throw res.error;
     recoveryAccessToken=null; clearRecoveryPending();
+    pendingLinkToken=null; pendingLinkType=null; cleanEmailLinkUrl();
     $('newPassword').value=''; $('newPassword2').value='';
     $('pasteLinkInput').value='';
     if(session&&session.user&&session.user.email) $('authEmail').value=session.user.email;
@@ -3074,13 +3197,17 @@ async function handleNewPasswordSubmit(ev){
     toast(t('Contraseña actualizada.','Password updated.'),'success');
   }catch(error){
     var code=(error&&error.code)||'', msg=((error&&error.message)||'').toLowerCase();
-    if(error&&(error.status===401||error.status===403
+    if(error&&(error.status===401||error.status===403||isExpiredTokenError(error)
         ||code.indexOf('jwt')>=0||msg.indexOf('jwt')>=0||msg.indexOf('expired')>=0)){
       recoveryAccessToken=null; clearRecoveryPending();
-      e.textContent=expiredLinkText();
+      if(pendingLinkToken){
+        pendingLinkToken=null; pendingLinkType=null; cleanEmailLinkUrl();
+        e.textContent=t('Ese enlace venció o ya se usó. Pedí uno nuevo desde «Pedir un enlace nuevo» y tocalo apenas llegue.',
+          'That link expired or was already used. Request a new one from “Request a new link” and tap it as soon as it arrives.');
+      }else e.textContent=expiredLinkText();
     }else e.textContent=authErrorText(error);
     e.classList.add('show');
-  }finally{ busy(btn,false); }
+  }finally{ newPasswordInFlight=false; busy(btn,false); }
 }
 
 /* ---------- Perfil real ---------- */
@@ -4151,6 +4278,32 @@ function bindAuthForms(){
 }
 async function initBackend(){
   setConn('wait','Conectando con el servidor…','Connecting to the server…');
+  /* Enlace del correo con token_hash: mostrar directo el formulario
+     de contraseña nueva (recuperación) o el botón de confirmar, SIN
+     canjear el token al abrir la página. Así, si un escáner de correo
+     pre-abre el enlace, no lo gasta: se canjea con el toque de la
+     persona. La URL se limpia recién después del canje, así una
+     recarga antes de guardar vuelve a mostrar el formulario. */
+  var landing=emailLinkFromUrl();
+  if(landing){
+    pendingLinkToken=landing.token; pendingLinkType=landing.type;
+    session=readStoredSession();
+    if(session&&!session.user) session.user=userFromToken(session.access_token);
+    refreshSessionBox(); refreshModeTexts();
+    if(landing.type==='recovery') showAuthView('new-password');
+    else{ refreshConfirmLinkTexts(); showAuthView('confirm-link'); }
+    /* Sin portada animada: directo al formulario/botón del correo. */
+    if(window.dismissSplash) window.dismissSplash();
+    go('auth');
+    try{
+      var healthLanding=await fetch(BACKEND_URL+'/auth/v1/health',{headers:{apikey:BACKEND_KEY}});
+      if(!healthLanding.ok) throw new Error('health '+healthLanding.status);
+      setConn('ok','Servidor conectado','Server connected');
+    }catch(e){
+      setConn('bad','Sin conexión con el servidor','No connection to the server');
+    }
+    return;
+  }
   var hash=location.hash||'';
   var fromEmailLink=/access_token=|type=signup|type=recovery|type=magiclink/.test(hash);
   var recoveryLink=/type=recovery/.test(hash);
@@ -4180,7 +4333,7 @@ async function initBackend(){
     if(mode==='real') setMode('demo');
     refreshSessionBox(); refreshModeTexts();
     openAuth('login');
-    showAuthMsg('error',t('El enlace del correo venció o ya se usó. Iniciá sesión o pedí uno nuevo desde «Olvidé mi contraseña».','The email link expired or was already used. Log in or request a new one from “Forgot my password”.'));
+    showAuthMsg('error',t('El enlace del correo venció o ya se usó. Si era de confirmación, tu cuenta puede ya estar confirmada: probá iniciar sesión. Si era para cambiar la contraseña, pedí uno nuevo desde «Olvidé mi contraseña».','The email link expired or was already used. If it was a confirmation link, your account may already be confirmed: try logging in. If it was to change your password, request a new one from “Forgot my password”.'));
     return;
   }
   if(session){
