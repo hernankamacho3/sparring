@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="SPARRING v4.9: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Verificación +18 opcional en Editar perfil. Demo sin cuenta también disponible.">
+<meta name="description" content="SPARRING v4.10: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Verificación +18 opcional en Editar perfil. Demo sin cuenta también disponible.">
 <meta name="theme-color" content="#0a0b0d">
-<title>SPARRING v4.9 — Cuenta real + demo · NZ</title>
+<title>SPARRING v4.10 — Cuenta real + demo · NZ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0b0d%22/%3E%3Cpolygon%20points%3D%2220%2C7%2044%2C7%2057%2C20%2057%2C44%2044%2C57%2020%2C57%207%2C44%207%2C20%22%20fill%3D%22none%22%20stroke%3D%22%233a3d42%22%20stroke-width%3D%222.5%22/%3E%3Cpolygon%20points%3D%2215%2C19%2030%2C32%2015%2C45%2015%2C37.5%2021.5%2C32%2015%2C26.5%22%20fill%3D%22%23f2efe9%22/%3E%3Cpolygon%20points%3D%2249%2C19%2034%2C32%2049%2C45%2049%2C37.5%2042.5%2C32%2049%2C26.5%22%20fill%3D%22%23ff4a1f%22/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="SPARRING">
 <meta name="mobile-web-app-capable" content="yes">
@@ -558,7 +558,7 @@ button[disabled]{opacity:.55}
     <button class="secondary" type="button" onclick="openAuth('login')" data-es="Ya tengo cuenta · Iniciar sesión" data-en="I have an account · Log in">Ya tengo cuenta · Iniciar sesión</button>
     <div class="or-row" data-es="o" data-en="or">o</div>
     <button class="secondary demo-entry" type="button" onclick="enterDemoMode()" data-es="Entrar a la demo (sin cuenta)" data-en="Enter the demo (no account)">Entrar a la demo (sin cuenta)</button>
-    <p class="sub" style="font-size:13px" data-es="v4.9 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil." data-en="v4.9 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. 18+ ID verification is optional, in Edit profile.">v4.9 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil.</p>
+    <p class="sub" style="font-size:13px" data-es="v4.10 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil." data-en="v4.10 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. 18+ ID verification is optional, in Edit profile.">v4.10 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil.</p>
   </div>
   <div class="hero-foot">Auckland · Aotearoa New Zealand</div>
 </section>
@@ -567,7 +567,7 @@ button[disabled]{opacity:.55}
 <section id="auth" class="screen">
   <button onclick="go('welcome')" style="background:none;color:#aaa;padding:0">← Volver</button>
   <div class="logo">SPARRING</div>
-  <div class="tag" data-es="Cuenta real · v4.9" data-en="Real account · v4.9">Cuenta real · v4.9</div>
+  <div class="tag" data-es="Cuenta real · v4.10" data-en="Real account · v4.10">Cuenta real · v4.10</div>
 
   <div id="authMain">
     <div class="auth-tabs" role="tablist">
@@ -718,7 +718,10 @@ button[disabled]{opacity:.55}
   <h2>Sube tus fotos</h2>
   <p class="sub" id="photosSub">Añade una foto clara entrenando o en el ring. Es opcional en esta demo local: puedes continuar sin foto. Las fotos que elijas no se envían a ningún servidor.</p>
   
-  <input type="file" id="realFileInput" accept="image/*,.heic,.heif" style="display:none" onchange="handleImageSelection(this)">
+  <!-- accept solo image/*: si se agregan extensiones (.heic/.heif), iOS
+       abre Archivos en vez de la fototeca. Las HEIC igual se eligen desde
+       Fotos y iOS las entrega convertidas. -->
+  <input type="file" id="realFileInput" accept="image/*" style="display:none" onchange="handleImageSelection(this)">
 
   <div class="photo-grid" id="photoGridContainer">
     <div class="photo-slot main" onclick="triggerFileInput(0)"><span class="icon">➕</span>Principal</div>
@@ -1084,7 +1087,7 @@ button[disabled]{opacity:.55}
 
   <div class="field" style="margin-top:20px">
     <label>TUS FOTOS (TOCA PARA CAMBIAR)</label>
-    <input type="file" id="editFileInput" accept="image/*,.heic,.heif" style="display:none" onchange="handleEditImageSelection(this)">
+    <input type="file" id="editFileInput" accept="image/*" style="display:none" onchange="handleEditImageSelection(this)">
     <div class="photo-grid" id="editPhotoGridContainer">
       <div class="photo-slot main" onclick="triggerEditFileInput(0)"><span class="icon">➕</span>Principal</div>
       <div class="photo-slot" onclick="triggerEditFileInput(1)"><span class="icon">➕</span>Foto 2</div>
