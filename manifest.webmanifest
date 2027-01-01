@@ -1,1 +1,32 @@
-{"background_color":"#0a0b0d","display":"standalone","icons":[{"purpose":"any maskable","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any maskable","sizes":"512x512","src":"icon-512.png","type":"image/png"}],"id":"./","lang":"es","name":"Sparring","scope":"./","short_name":"Sparring","start_url":"./","theme_color":"#0a0b0d"}
+{
+    "background_color": "#0a0b0d",
+    "description": "Compa\u00f1eros de combate \u00b7 Aotearoa NZ",
+    "display": "standalone",
+    "icons": [
+        {
+            "purpose": "any",
+            "sizes": "192x192",
+            "src": "icon-isotipo-192.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "any",
+            "sizes": "512x512",
+            "src": "icon-isotipo-512.png",
+            "type": "image/png"
+        },
+        {
+            "purpose": "maskable",
+            "sizes": "512x512",
+            "src": "icon-isotipo-maskable-512.png",
+            "type": "image/png"
+        }
+    ],
+    "lang": "es",
+    "name": "SPARRING",
+    "orientation": "portrait",
+    "scope": ".",
+    "short_name": "SPARRING",
+    "start_url": ".",
+    "theme_color": "#0a0b0d"
+}

@@ -3,23 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="SPARRING v4.7: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Demo sin cuenta también disponible.">
+<meta name="description" content="SPARRING v4.8: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Verificación +18 opcional en Editar perfil. Demo sin cuenta también disponible.">
 <meta name="theme-color" content="#0a0b0d">
-<title>SPARRING v4.7 — Cuenta real + demo · NZ</title>
+<title>SPARRING v4.8 — Cuenta real + demo · NZ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0b0d%22/%3E%3Cpolygon%20points%3D%2220%2C7%2044%2C7%2057%2C20%2057%2C44%2044%2C57%2020%2C57%207%2C44%207%2C20%22%20fill%3D%22none%22%20stroke%3D%22%233a3d42%22%20stroke-width%3D%222.5%22/%3E%3Cpolygon%20points%3D%2215%2C19%2030%2C32%2015%2C45%2015%2C37.5%2021.5%2C32%2015%2C26.5%22%20fill%3D%22%23f2efe9%22/%3E%3Cpolygon%20points%3D%2249%2C19%2034%2C32%2049%2C45%2049%2C37.5%2042.5%2C32%2049%2C26.5%22%20fill%3D%22%23ff4a1f%22/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="SPARRING">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>
-/* PWA instalable solo donde los archivos viven junto al index.html
-   (GitHub Pages o local). En el Space no se enlaza nada y no rompe. */
+/* Ícono instalado: solo el isotipo (octógono con los dos chevrones),
+   sin texto. En GitHub Pages o local los archivos viven junto al
+   index.html; en el Space viven en assets/. El nombre nuevo rompe
+   la caché del ícono anterior en el teléfono. */
 (function(){
   var host=location.hostname;
-  if(!(/\.github\.io$/.test(host)||host==='localhost'||host==='127.0.0.1')) return;
-  var m=document.createElement('link'); m.rel='manifest'; m.href='manifest.webmanifest';
-  document.head.appendChild(m);
-  var a=document.createElement('link'); a.rel='apple-touch-icon'; a.href='icon-192.png';
+  var juntoAlIndex=/\.github\.io$/.test(host)||host==='localhost'||host==='127.0.0.1';
+  if(juntoAlIndex){
+    var m=document.createElement('link'); m.rel='manifest'; m.href='manifest.webmanifest';
+    document.head.appendChild(m);
+  }
+  var a=document.createElement('link'); a.rel='apple-touch-icon';
+  a.setAttribute('sizes','192x192');
+  a.href=(juntoAlIndex?'':'assets/')+'icon-isotipo-192.png';
   document.head.appendChild(a);
 })();
 </script>
@@ -495,6 +501,23 @@ button[disabled]{opacity:.55}
 .gym-info .gi-note{color:var(--gold);font-size:12.5px;line-height:1.5;margin-top:12px}
 .session-card .gym-info{margin-top:12px}
 #waitingGymBox .gym-info,#confirmedGymBox .gym-info{margin-top:16px}
+/* --- v4.8 · verificación +18 opcional en Editar perfil --- */
+.verify-card{border:1px solid var(--line-strong);border-radius:12px;background:linear-gradient(165deg,var(--carbon-3),var(--carbon-2));padding:16px;margin:22px 0 4px}
+.verify-card.verified{border-color:rgba(47,191,143,.55)}
+.verify-head{display:flex;align-items:flex-start;gap:12px}
+.verify-icon{flex:none;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:10px;display:grid;place-items:center;color:var(--gold)}
+.verify-card.verified .verify-icon{color:var(--pounamu);border-color:rgba(47,191,143,.55)}
+.verify-title{font-family:var(--display);font-stretch:112%;font-weight:850;font-style:italic;font-size:16px;line-height:1.15;text-transform:uppercase;color:var(--bone)}
+.verify-state{margin-top:7px}
+.verify-text{color:var(--bone-dim);font-size:13px;line-height:1.55;margin:12px 0 0}
+.verify-card .secondary{margin-top:14px}
+.verify-card .secondary:disabled{opacity:.55}
+.verify-status{display:none;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.5;margin-top:14px}
+.verify-status.show{display:block}
+.verify-status.info{background:rgba(232,179,75,.10);border:1px solid rgba(232,179,75,.4);color:#f3d9a4}
+.verify-status.ok{background:rgba(47,191,143,.10);border:1px solid rgba(47,191,143,.45);color:#b9f4d2}
+.verify-status.error{background:rgba(255,74,31,.12);border:1px solid rgba(255,74,31,.45);color:#ffb59d}
+.verify-privacy{margin-top:12px}
 </style>
 </head>
 <body>
@@ -535,7 +558,7 @@ button[disabled]{opacity:.55}
     <button class="secondary" type="button" onclick="openAuth('login')" data-es="Ya tengo cuenta · Iniciar sesión" data-en="I have an account · Log in">Ya tengo cuenta · Iniciar sesión</button>
     <div class="or-row" data-es="o" data-en="or">o</div>
     <button class="secondary demo-entry" type="button" onclick="enterDemoMode()" data-es="Entrar a la demo (sin cuenta)" data-en="Enter the demo (no account)">Entrar a la demo (sin cuenta)</button>
-    <p class="sub" style="font-size:13px" data-es="v4.7 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado." data-en="v4.7 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. No ID document for now: unverified profile.">v4.7 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. Sin documento por ahora: perfil no verificado.</p>
+    <p class="sub" style="font-size:13px" data-es="v4.8 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil." data-en="v4.8 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. 18+ ID verification is optional, in Edit profile.">v4.8 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil.</p>
   </div>
   <div class="hero-foot">Auckland · Aotearoa New Zealand</div>
 </section>
@@ -544,7 +567,7 @@ button[disabled]{opacity:.55}
 <section id="auth" class="screen">
   <button onclick="go('welcome')" style="background:none;color:#aaa;padding:0">← Volver</button>
   <div class="logo">SPARRING</div>
-  <div class="tag" data-es="Cuenta real · v4.7" data-en="Real account · v4.7">Cuenta real · v4.7</div>
+  <div class="tag" data-es="Cuenta real · v4.8" data-en="Real account · v4.8">Cuenta real · v4.8</div>
 
   <div id="authMain">
     <div class="auth-tabs" role="tablist">
@@ -600,7 +623,7 @@ button[disabled]{opacity:.55}
       <button class="secondary" id="pasteLinkSubmit" type="submit" style="margin-top:14px" data-es="Usar este enlace" data-en="Use this link">Usar este enlace</button>
     </form>
   </div>
-  <p class="hint" id="authHint" style="margin-top:18px" data-es="Sin documento por ahora: tu perfil queda como no verificado. Google login todavía no está activo." data-en="No ID document for now: your profile stays unverified. Google login is not active yet.">Sin documento por ahora: tu perfil queda como no verificado. Google login todavía no está activo.</p>
+  <p class="hint" id="authHint" style="margin-top:18px" data-es="El documento es opcional: podés verificar tu +18 después, desde Editar perfil. Google login todavía no está activo." data-en="ID is optional: you can verify your 18+ later, from Edit profile. Google login is not active yet.">El documento es opcional: podés verificar tu +18 después, desde Editar perfil. Google login todavía no está activo.</p>
 
 
   <div id="authCheckEmail" style="display:none">
@@ -1043,6 +1066,21 @@ button[disabled]{opacity:.55}
   <div class="field"><label>APELLIDO</label><input id="editLastName" value="Demo" autocomplete="off"></div>
   <div class="field"><label>DATE OF BIRTH (FECHA DE NACIMIENTO)</label><input type="date" id="editDob" value="2000-01-01"><div class="hint" id="editDobHint">Solo se guarda en este dispositivo para la demo +18.</div></div>
   <div class="field"><label>BIOGRAFÍA</label><input id="editBio" value="Buscando sparring técnico en Auckland CBD."></div>
+
+  <div class="verify-card" id="verifyCard">
+    <div class="verify-head">
+      <span class="verify-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <div>
+        <div class="verify-title" data-es="Verificación +18 (opcional)" data-en="18+ verification (optional)">Verificación +18 (opcional)</div>
+        <span class="badge self verify-state" id="verifyStateBadge">NO VERIFICADO</span>
+      </div>
+    </div>
+    <p class="verify-text" id="verifyText">No hace falta para usar Sparring. Si completás este paso con tu documento, tu perfil queda verificado con la insignia +18.</p>
+    <input type="file" id="verifyFileInput" accept="image/*" style="display:none" onchange="handleAgeVerificationFile(this)">
+    <button class="secondary" id="verifyBtn" type="button" onclick="startAgeVerification()">Verificar con mi documento</button>
+    <div class="verify-status" id="verifyStatus" role="status" aria-live="polite"></div>
+    <p class="hint verify-privacy" data-es="Licencia de conducir, pasaporte o DNI. Se lee solo la fecha de nacimiento, en este dispositivo: la imagen no se sube ni se guarda. Solo queda el resultado +18. La fecha del documento tiene que coincidir con la de tu perfil." data-en="Driver licence, passport or national ID. Only the date of birth is read, on this device: the image is not uploaded or stored. Only the 18+ result is kept. The document date must match your profile date of birth.">Licencia de conducir, pasaporte o DNI. Se lee solo la fecha de nacimiento, en este dispositivo: la imagen no se sube ni se guarda. Solo queda el resultado +18. La fecha del documento tiene que coincidir con la de tu perfil.</p>
+  </div>
 
   <div class="field" style="margin-top:20px">
     <label>TUS FOTOS (TOCA PARA CAMBIAR)</label>
@@ -2316,7 +2354,7 @@ window.submitFeedbackAndReview=function(){
 /* ---------- Perfil ---------- */
 window.renderMyProfile=function(){
   const age=calculateAge(userProfile.dob),level=computeLevel(userProfile.sr,userProfile.sessionsCompleted);
-  $('myProfileName').innerHTML=esc(userProfile.name)+' '+esc(userProfile.lastName)+', '+age+' <span class="badge ai">📊 '+esc(level.name)+'</span> <span class="badge self">DEMO LOCAL</span>';
+  $('myProfileName').innerHTML=esc(userProfile.name)+' '+esc(userProfile.lastName)+', '+age+' <span class="badge ai">📊 '+esc(level.name)+'</span> '+(userProfile.ageVerified?'<span class="badge gym">🛡️ +18 VERIFICADO</span> ':'')+'<span class="badge self">DEMO LOCAL</span>';
   $('myProfileSub').textContent=(userProfile.discipline||'Boxeo')+' · '+(userProfile.level||'Intermedio')+' · '+(userProfile.weight||75)+' kg';
   $('myProfileBio').textContent=userProfile.bio||'';
   const ach=[];
@@ -3058,10 +3096,10 @@ function setText(id,es,en){ var el=$(id); if(el) el.textContent=t(es,en); }
 function refreshModeTexts(){
   var real=isReal();
   setText('dobHint',
-    real?'Se guarda en tu perfil para confirmar que tenés 18 años o más. No subas documentos. No se muestra a otros atletas.'
-        :'Solo se usa en esta demo local para confirmar que tenés 18 años o más. No subas documentos.',
-    real?'Saved to your profile to confirm you are 18 or older. Do not upload documents. It is not shown to other athletes.'
-        :'Only used in this local demo to confirm you are 18 or older. Do not upload documents.');
+    real?'Se guarda en tu perfil para confirmar que tenés 18 años o más. No se muestra a otros atletas. La verificación con documento es opcional, en Editar perfil.'
+        :'Solo se usa en esta demo local para confirmar que tenés 18 años o más. La verificación con documento es opcional, en Editar perfil.',
+    real?'Saved to your profile to confirm you are 18 or older. It is not shown to other athletes. ID verification is optional, in Edit profile.'
+        :'Only used in this local demo to confirm you are 18 or older. ID verification is optional, in Edit profile.');
   setText('photosSub',
     real?'Añade una foto clara entrenando o en el ring. Es opcional: puedes continuar sin foto. Tu foto principal se sube a tu cuenta.'
         :'Añade una foto clara entrenando o en el ring. Es opcional en esta demo local: puedes continuar sin foto. Las fotos que elijas no se envían a ningún servidor.',
@@ -3073,17 +3111,18 @@ function refreshModeTexts(){
     real?'Saved to your profile. Not shown to other athletes.':'Only stored on this device for the 18+ demo.');
   setText('editProfileBtn', real?'Editar perfil':'Editar perfil demo', real?'Edit profile':'Edit demo profile');
   setText('logoutBtn', real?'Cerrar sesión':'Salir de la demo', real?'Log out':'Exit demo');
-  /* Pantalla verify: sin documento en ambos modos */
+  /* Pantalla verify: el documento no se pide en el alta; es opcional
+     después, en Editar perfil. */
   var vh=document.querySelector('#verify h2');
   if(vh){
-    vh.dataset.es=real?'Sin documento por ahora':'Demo sin documento';
-    vh.dataset.en=real?'No ID document for now':'Demo with no ID document';
+    vh.dataset.es=real?'Verificación opcional':'Demo sin documento';
+    vh.dataset.en=real?'Optional verification':'Demo with no ID document';
     vh.textContent=lang()==='en'?vh.dataset.en:vh.dataset.es;
   }
   var vs=$('verifySub');
   if(vs){
-    vs.dataset.es=real?'No pedimos documentos todavía. Tu perfil real queda marcado como no verificado y se guarda en tu cuenta.':'Esta versión pública no verifica identidad y no pide documentos. Tu perfil queda marcado como demo local.';
-    vs.dataset.en=real?'We do not ask for documents yet. Your real profile stays marked unverified and is saved to your account.':'This public version does not verify identity and asks for no documents. Your profile is marked as a local demo.';
+    vs.dataset.es=real?'No hace falta documento para seguir. Tu perfil queda no verificado; cuando quieras, verificá tu +18 desde Editar perfil y ganás la insignia.':'Esta demo no pide documentos para entrar. Tu perfil queda marcado como demo local; si querés probar la verificación +18, está en Editar perfil.';
+    vs.dataset.en=real?'No ID document needed to continue. Your profile stays unverified; whenever you like, verify your 18+ from Edit profile and earn the badge.':'This demo asks for no documents to enter. Your profile is marked as a local demo; to try 18+ verification, see Edit profile.';
     vs.textContent=lang()==='en'?vs.dataset.en:vs.dataset.es;
   }
   var btn=$('skipIdBtn');
@@ -3093,13 +3132,13 @@ function refreshModeTexts(){
     btn.textContent=lang()==='en'?btn.dataset.en:btn.dataset.es;
   }
   setText('idText',
-    real?'Perfil real, no verificado, sin documento.':'Perfiles de ejemplo, sin cuenta y sin envío de datos.',
-    real?'Real profile, unverified, no ID document.':'Sample profiles, no account and no data sent.');
+    real?'Perfil real, no verificado. La verificación +18 es opcional en Editar perfil.':'Perfiles de ejemplo, sin cuenta y sin envío de datos.',
+    real?'Real profile, unverified. 18+ verification is optional in Edit profile.':'Sample profiles, no account and no data sent.');
   var note=document.querySelector('.privacy-note');
   if(note) note.textContent=real
-    ?t('🔒 Tu fecha de nacimiento no se muestra a otros atletas. No subas documentos.','🔒 Your date of birth is not shown to other athletes. Do not upload documents.')
-    :t('🔒 Demo pública local: no se piden documentos y nada se envía a un servidor.','🔒 Public local demo: no documents requested and nothing is sent to a server.');
-  refreshDiscoverBadge(); refreshSessionBox(); refreshAuthTexts();
+    ?t('🔒 Tu fecha de nacimiento no se muestra a otros atletas. Si verificás tu +18, la imagen del documento se lee en tu dispositivo y no se guarda.','🔒 Your date of birth is not shown to other athletes. If you verify your 18+, the ID image is read on your device and is not stored.')
+    :t('🔒 Demo pública local: nada se envía a un servidor. La verificación +18 opcional lee el documento solo en este dispositivo y no guarda la imagen.','🔒 Public local demo: nothing is sent to a server. Optional 18+ verification reads the ID only on this device and does not store the image.');
+  refreshDiscoverBadge(); refreshSessionBox(); refreshAuthTexts(); refreshVerifyCard();
   if(typeof connState!=='undefined'&&connState) setText('connText',connState.es,connState.en);
 }
 function refreshDiscoverBadge(){
@@ -3581,7 +3620,8 @@ async function handleNewPasswordSubmit(ev){
 /* ---------- Perfil real ---------- */
 function applyRowToProfile(row){
   profileRow=row||null; profileLoaded=true;
-  if(!row) return;
+  if(!row){ userProfile.ageVerified=false; return; }
+  userProfile.ageVerified=!!row.is_verified;
   userProfile.name=row.nombre||''; userProfile.lastName=row.apellido||'';
   userProfile.dob=row.fecha_nacimiento||''; userProfile.gender=row.genero||userProfile.gender;
   userProfile.discipline=row.disciplina||userProfile.discipline;
@@ -3616,6 +3656,7 @@ function fillOnboardingFromProfile(){
     $('inputName').value=''; $('inputLastName').value=''; $('inputDob').value='';
     userProfile.name=''; userProfile.lastName=''; userProfile.dob=''; userProfile.bio='';
     userProfile.photos=[null,null,null,null,null,null];
+    userProfile.ageVerified=false;
     userProfile.sr=500; userProfile.sessionsCompleted=0; userProfile.roundsCompleted=0; userProfile.srHistory=[500];
   }
 }
@@ -3676,7 +3717,7 @@ async function saveRealProfile(){
     nivel:userProfile.level||null,
     intensidad:userProfile.intensity||null,
     bio:(userProfile.bio||'').trim()||null,
-    is_verified:false,
+    is_verified:!!userProfile.ageVerified,
     updated_at:new Date().toISOString()
   };
   var res=await api.from('perfiles_atletas').upsert(row,{onConflict:'user_id'}).select().maybeSingle();
@@ -3755,7 +3796,7 @@ function mapRealCandidate(row){
     weight:row.peso_kg!=null?Number(row.peso_kg)+' kg':'', dist:'', days:'',
     intensity:esc(row.intensidad||''), pct:0,
     badge:row.is_verified?'gym':'self',
-    badgeLabel:esc(row.is_verified?t('VERIFICADO','VERIFIED'):t('ATLETA REAL · NO VERIFICADO','REAL ATHLETE · UNVERIFIED')),
+    badgeLabel:esc(row.is_verified?t('🛡️ +18 VERIFICADO','🛡️ 18+ VERIFIED'):t('ATLETA REAL · NO VERIFICADO','REAL ATHLETE · UNVERIFIED')),
     flagged:false, bio:row.bio||'', stats:null, achievements:[], gym:'',
     raw:{name:name||t('Atleta','Athlete'),discipline:row.disciplina||'',level:row.nivel||'',
          weight:row.peso_kg!=null?Number(row.peso_kg)+' kg':'',intensity:row.intensidad||''},
@@ -3966,8 +4007,10 @@ window.renderMyProfile=function(){
   if(isReal()){
     var age=calculateAge(userProfile.dob), level=computeLevel(userProfile.sr,userProfile.sessionsCompleted);
     $('myProfileName').innerHTML=esc(userProfile.name)+' '+esc(userProfile.lastName)+', '+age
-      +' <span class="badge ai">📊 '+esc(level.name)+'</span> <span class="badge self">'
-      +t('CUENTA REAL · NO VERIFICADO','REAL ACCOUNT · UNVERIFIED')+'</span>';
+      +' <span class="badge ai">📊 '+esc(level.name)+'</span> '
+      +(userProfile.ageVerified
+        ?'<span class="badge gym">🛡️ '+t('+18 VERIFICADO','18+ VERIFIED')+'</span>'
+        :'<span class="badge self">'+t('CUENTA REAL · NO VERIFICADO','REAL ACCOUNT · UNVERIFIED')+'</span>');
   }
   refreshModeTexts();
 };
@@ -3987,6 +4030,292 @@ window.saveProfileChanges=async function(){
     toast(t('No pudimos guardar tu perfil: ','We could not save your profile: ')+((error&&error.message)||''),'error');
   }
 };
+/* ---------- v4.8 · Verificación +18 opcional (Editar perfil) ----------
+   Decisión de Carlos (1 ene 2027): el documento no se pide en el alta;
+   vive como paso opcional en Editar perfil y al completarlo el perfil
+   queda verificado con insignia +18.
+   Privacidad: la imagen se lee SOLO en este dispositivo (OCR local con
+   Tesseract.js, cargado recién cuando la persona toca verificar). La
+   imagen y el texto leído nunca se suben ni se guardan: en la cuenta
+   solo queda is_verified=true. La insignia dice «+18 verificado», no
+   «identidad verificada»: el OCR chequea la fecha de nacimiento del
+   documento y que coincida con la del perfil, no la autenticidad del
+   documento ni que la foto sea de quien se registra. */
+var verifyBusy=false, tesseractPromise=null;
+function refreshVerifyCard(){
+  var card=$('verifyCard'); if(!card) return;
+  var verified=!!userProfile.ageVerified;
+  card.classList.toggle('verified',verified);
+  var badge=$('verifyStateBadge');
+  if(badge){
+    badge.className='badge verify-state '+(verified?'gym':'self');
+    badge.textContent=verified?t('🛡️ +18 VERIFICADO','🛡️ 18+ VERIFIED'):t('NO VERIFICADO','UNVERIFIED');
+  }
+  var text=$('verifyText');
+  if(text) text.textContent=verified
+    ?t('Tu perfil ya está verificado: otros atletas ven tu insignia +18. No hace falta repetir este paso.',
+       'Your profile is already verified: other athletes see your 18+ badge. No need to repeat this step.')
+    :t('No hace falta para usar Sparring. Si completás este paso con tu documento, tu perfil queda verificado con la insignia +18.',
+       'Not required to use Sparring. If you complete this step with your ID, your profile becomes verified with the 18+ badge.');
+  var btn=$('verifyBtn');
+  if(btn){
+    btn.style.display=verified?'none':'';
+    if(!verifyBusy) btn.textContent=t('Verificar con mi documento','Verify with my ID');
+  }
+}
+function setVerifyStatus(kind,message){
+  var box=$('verifyStatus'); if(!box) return;
+  if(!message){ box.className='verify-status'; box.textContent=''; return; }
+  box.className='verify-status show '+kind;
+  box.textContent=message;
+}
+var baseOpenEditProfile=window.openEditProfile;
+window.openEditProfile=function(){
+  baseOpenEditProfile();
+  if(!verifyBusy) setVerifyStatus(null,'');
+  refreshVerifyCard();
+};
+window.startAgeVerification=function(){
+  if(verifyBusy||userProfile.ageVerified) return;
+  var input=$('verifyFileInput');
+  if(input){ input.value=''; input.click(); }
+};
+function loadTesseract(){
+  if(window.Tesseract) return Promise.resolve(window.Tesseract);
+  if(tesseractPromise) return tesseractPromise;
+  tesseractPromise=new Promise(function(resolve,reject){
+    var script=document.createElement('script');
+    script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    script.onload=function(){
+      if(window.Tesseract) resolve(window.Tesseract);
+      else { tesseractPromise=null; reject(new Error('ocr-unavailable')); }
+    };
+    script.onerror=function(){ tesseractPromise=null; reject(new Error('ocr-unavailable')); };
+    document.head.appendChild(script);
+  });
+  return tesseractPromise;
+}
+/* Foto -> canvas en grises con contraste, para que el OCR lea mejor.
+   El canvas vive solo en memoria y se descarta al terminar. */
+function idImageToCanvas(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){
+      try{
+        var maxSide=1800, scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+        var canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        var ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        var data=ctx.getImageData(0,0,canvas.width,canvas.height), px=data.data;
+        for(var i=0;i<px.length;i+=4){
+          var g=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];
+          g=Math.max(0,Math.min(255,(g-128)*1.35+128));
+          px[i]=px[i+1]=px[i+2]=g;
+        }
+        ctx.putImageData(data,0,0);
+        URL.revokeObjectURL(url);
+        resolve(canvas);
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error('image-unreadable')); };
+    img.src=url;
+  });
+}
+function normalizeOcrText(text){
+  return String(text||'').toUpperCase()
+    .replace(/(\d)[OQ](?=\d|[./-])/g,'$10')
+    .replace(/(^|[./\-\s])[OQ](?=\d)/g,'$10')
+    .replace(/(\d)[OQ]\b/g,'$10')
+    .replace(/(\d)[IL|](?=\d|[./-])/g,'$11')
+    .replace(/\s*([./-])\s*/g,'$1');
+}
+var MONTHS={JAN:1,ENE:1,FEB:2,MAR:3,APR:4,ABR:4,MAY:5,JUN:6,JUL:7,AUG:8,AGO:8,SEP:9,SEPT:9,OCT:10,NOV:11,DEC:12,DIC:12};
+function validDate(y,m,d){
+  if(!(y>=1920&&y<=new Date().getFullYear()&&m>=1&&m<=12&&d>=1&&d<=31)) return null;
+  var dt=new Date(y,m-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d) return null;
+  if(dt.getTime()>Date.now()) return null;
+  return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+}
+/* Todas las fechas del texto, con su posición, para poder preferir la
+   que está junto a «fecha de nacimiento / date of birth» y descartar
+   vencimientos y emisiones. Formatos: dd/mm/aaaa (NZ y Argentina),
+   aaaa-mm-dd, «14 MAR 1990» y la línea MRZ del pasaporte. */
+function extractDates(text){
+  var found=[], m;
+  var numeric=/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/g;
+  while((m=numeric.exec(text))){
+    var a=parseInt(m[1],10), b=parseInt(m[2],10), y=parseInt(m[3],10);
+    var iso=(a>12&&b<=12)?validDate(y,b,a):(b>12&&a<=12)?validDate(y,a,b):validDate(y,b,a);
+    if(iso) found.push({iso:iso,index:m.index});
+  }
+  var isoRe=/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g;
+  while((m=isoRe.exec(text))){
+    var iso2=validDate(parseInt(m[1],10),parseInt(m[2],10),parseInt(m[3],10));
+    if(iso2) found.push({iso:iso2,index:m.index});
+  }
+  var named=/\b(\d{1,2})[\s./-]*(JAN|ENE|FEB|MAR|APR|ABR|MAY|JUN|JUL|AUG|AGO|SEPT|SEP|OCT|NOV|DEC|DIC)[A-Z]*[\s./-]*(\d{4})\b/g;
+  while((m=named.exec(text))){
+    var iso3=validDate(parseInt(m[3],10),MONTHS[m[2]],parseInt(m[1],10));
+    if(iso3) found.push({iso:iso3,index:m.index});
+  }
+  var named2=/\b(JAN|ENE|FEB|MAR|APR|ABR|MAY|JUN|JUL|AUG|AGO|SEPT|SEP|OCT|NOV|DEC|DIC)[A-Z]*[\s./-]*(\d{1,2})[,\s]+(\d{4})\b/g;
+  while((m=named2.exec(text))){
+    var iso4=validDate(parseInt(m[3],10),MONTHS[m[1]],parseInt(m[2],10));
+    if(iso4) found.push({iso:iso4,index:m.index});
+  }
+  if(text.indexOf('<')>=0){
+    var mrz=/(\d{2})(\d{2})(\d{2})\d[MF<]/g;
+    while((m=mrz.exec(text))){
+      var yy=parseInt(m[1],10), nowYY=new Date().getFullYear()%100;
+      var iso5=validDate(yy>nowYY?1900+yy:2000+yy,parseInt(m[2],10),parseInt(m[3],10));
+      if(iso5) found.push({iso:iso5,index:m.index,mrz:true});
+    }
+  }
+  return found;
+}
+function nearLabel(text,index,labels,before,after){
+  var start=Math.max(0,index-before), slice=text.slice(start,index+after);
+  return labels.some(function(label){ return slice.indexOf(label)>=0; });
+}
+/* Decide la fecha de nacimiento leída:
+   1) la que está junto a la etiqueta de nacimiento;
+   2) si alguna fecha coincide con la del perfil, esa;
+   3) si queda una sola fecha adulta que no sea vencimiento/emisión. */
+function pickDob(text,profileDob){
+  var dates=extractDates(text);
+  if(!dates.length) return {error:'not-found'};
+  var dobLabels=['NACIMIENTO','DATE OF BIRTH','BIRTH','DOB','NAC.','FECHA NAC'];
+  var otherLabels=['EXPIR','VENC','VALID','ISSUE','EMISI','EXP.','EXPIRES','OTORG'];
+  var labeled=dates.filter(function(d){ return d.mrz||nearLabel(text,d.index,dobLabels,60,10); });
+  if(labeled.length){
+    var match=labeled.filter(function(d){ return d.iso===profileDob; })[0];
+    return {iso:(match||labeled[0]).iso};
+  }
+  var exact=dates.filter(function(d){ return d.iso===profileDob; })[0];
+  if(exact) return {iso:exact.iso};
+  var rest=dates.filter(function(d){
+    return calculateAge(d.iso)>=18&&calculateAge(d.iso)<=100
+      &&!nearLabel(text,d.index,otherLabels,50,10);
+  });
+  var unique=[]; rest.forEach(function(d){ if(unique.indexOf(d.iso)<0) unique.push(d.iso); });
+  if(unique.length===1) return {iso:unique[0]};
+  return {error:unique.length?'ambiguous':'not-found'};
+}
+function formatDob(iso){
+  var parts=String(iso).split('-');
+  if(parts.length!==3) return iso;
+  return lang()==='en'
+    ?parts[2]+'/'+parts[1]+'/'+parts[0]
+    :parts[2]+'/'+parts[1]+'/'+parts[0];
+}
+async function persistAgeVerified(){
+  if(!isReal()){
+    userProfile.ageVerified=true;
+    if(window.persistSparring) window.persistSparring();
+    return;
+  }
+  var res=await api.from('perfiles_atletas')
+    .update({is_verified:true,updated_at:new Date().toISOString()})
+    .eq('user_id',session.user.id).select().maybeSingle();
+  if(res.error) throw res.error;
+  if(res.data){ applyRowToProfile(res.data); return; }
+  /* Todavía no hay fila de perfil: se crea con la verificación puesta. */
+  userProfile.ageVerified=true;
+  try{ await saveRealProfile(); }
+  catch(e){ userProfile.ageVerified=false; throw e; }
+}
+window.handleAgeVerificationFile=async function(input){
+  var file=input&&input.files&&input.files[0];
+  if(input) input.value='';
+  if(!file||verifyBusy||userProfile.ageVerified) return;
+  var profileDob=($('editDob')&&$('editDob').value)||userProfile.dob||'';
+  if(!profileDob||calculateAge(profileDob)<18){
+    setVerifyStatus('error',t(
+      'Primero completá tu fecha de nacimiento en el perfil (mayor de 18): tiene que coincidir con la del documento.',
+      'First enter your date of birth in your profile (18 or older): it must match the document.'));
+    return;
+  }
+  verifyBusy=true;
+  var stage='read';
+  var btn=$('verifyBtn');
+  if(btn){ btn.disabled=true; btn.textContent=t('Leyendo documento…','Reading ID…'); }
+  setVerifyStatus('info',t(
+    'Leyendo tu documento en este dispositivo. La imagen no se sube ni se guarda; puede tardar unos segundos.',
+    'Reading your ID on this device. The image is not uploaded or stored; it may take a few seconds.'));
+  try{
+    var canvas=await idImageToCanvas(file);
+    var Tesseract=await loadTesseract();
+    var result=await Tesseract.recognize(canvas,'eng',{
+      logger:function(msg){
+        if(msg&&msg.status==='recognizing text'&&typeof msg.progress==='number')
+          setVerifyStatus('info',t('Leyendo tu documento… ','Reading your ID… ')
+            +Math.round(msg.progress*100)+'%');
+      }
+    });
+    canvas.width=canvas.height=0;
+    var text=normalizeOcrText(result&&result.data&&result.data.text);
+    var picked=pickDob(text,profileDob);
+    text='';
+    if(picked.error==='ambiguous'){
+      setVerifyStatus('error',t(
+        'Se leyeron varias fechas y ninguna coincide con la de tu perfil. Revisá que tu fecha de nacimiento del perfil sea la del documento y probá con una foto más nítida, sin brillos.',
+        'Several dates were read and none matches your profile. Check your profile date of birth matches the document and try a sharper photo without glare.'));
+      return;
+    }
+    if(!picked.iso){
+      setVerifyStatus('error',t(
+        'No se pudo leer la fecha de nacimiento. Probá con una foto nítida del documento completo, con buena luz y sin brillos ni dedos tapando datos.',
+        'The date of birth could not be read. Try a sharp photo of the whole document, in good light, with no glare or fingers covering details.'));
+      return;
+    }
+    if(calculateAge(picked.iso)<18){
+      setVerifyStatus('error',t(
+        'El documento muestra una fecha de nacimiento menor de 18 años. Sparring es solo para mayores de edad.',
+        'The document shows a date of birth under 18. Sparring is for adults only.'));
+      return;
+    }
+    if(picked.iso!==profileDob){
+      setVerifyStatus('error',t(
+        'La fecha leída del documento ('+formatDob(picked.iso)+') no coincide con la de tu perfil ('+formatDob(profileDob)+'). Corregí tu fecha de nacimiento arriba, guardá los cambios y volvé a verificar.',
+        'The date read from the document ('+formatDob(picked.iso)+') does not match your profile ('+formatDob(profileDob)+'). Fix your date of birth above, save changes and verify again.'));
+      return;
+    }
+    stage='save';
+    await persistAgeVerified();
+    refreshVerifyCard(); renderMyProfile();
+    setVerifyStatus('ok',t(
+      'Listo: tu perfil quedó verificado con la insignia +18. La imagen del documento no se guardó.',
+      'Done: your profile is now verified with the 18+ badge. The ID image was not stored.'));
+    toast(t('Perfil verificado +18.','Profile verified 18+.'),'success');
+  }catch(error){
+    console.warn('SPARRING v4.8: verificación +18 no completada',error);
+    var msg=(error&&error.message)||'';
+    if(msg==='image-unreadable')
+      setVerifyStatus('error',t(
+        'Esa imagen no se pudo abrir en este dispositivo. Probá con una foto JPG o PNG del documento.',
+        'That image could not be opened on this device. Try a JPG or PNG photo of the document.'));
+    else if(msg==='ocr-unavailable')
+      setVerifyStatus('error',t(
+        'No se pudo cargar el lector de documentos. Revisá tu conexión y probá de nuevo.',
+        'The document reader could not load. Check your connection and try again.'));
+    else if(stage==='save')
+      setVerifyStatus('error',t(
+        'La fecha coincidió, pero no pudimos guardar la verificación en tu cuenta. Probá de nuevo en un momento.',
+        'The date matched, but we could not save the verification to your account. Try again in a moment.'));
+    else
+      setVerifyStatus('error',t(
+        'No se pudo leer el documento. Probá con una foto nítida del documento completo, con buena luz y sin brillos.',
+        'The document could not be read. Try a sharp photo of the whole document, in good light and without glare.'));
+  }finally{
+    verifyBusy=false;
+    if(btn) btn.disabled=false;
+    refreshVerifyCard();
+  }
+};
+
 var baseGo=window.go;
 window.go=function(id){
   /* Descubrir y Matches se renderizan ANTES de activar la pantalla: si
@@ -4016,6 +4345,8 @@ window.setLang=function(next){
   }
   if(active&&active.id==='matches_tab') renderMatches();
   if(active&&active.id==='chat') renderChatMessages();
+  if(active&&active.id==='my_profile') renderMyProfile();
+  refreshVerifyCard();
 };
 
 /* ---------- v4.1 · flujo post-conexión: demo completo + real ---------- */
