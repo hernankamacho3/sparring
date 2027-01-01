@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="SPARRING v4.10: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Verificación +18 opcional en Editar perfil. Demo sin cuenta también disponible.">
+<meta name="description" content="SPARRING v4.11: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Seguridad: bloquear, reportar, borrar cuenta, privacidad y términos. Verificación +18 opcional en Editar perfil. Demo sin cuenta también disponible.">
 <meta name="theme-color" content="#0a0b0d">
-<title>SPARRING v4.10 — Cuenta real + demo · NZ</title>
+<title>SPARRING v4.11 — Cuenta real + demo · NZ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0b0d%22/%3E%3Cpolygon%20points%3D%2220%2C7%2044%2C7%2057%2C20%2057%2C44%2044%2C57%2020%2C57%207%2C44%207%2C20%22%20fill%3D%22none%22%20stroke%3D%22%233a3d42%22%20stroke-width%3D%222.5%22/%3E%3Cpolygon%20points%3D%2215%2C19%2030%2C32%2015%2C45%2015%2C37.5%2021.5%2C32%2015%2C26.5%22%20fill%3D%22%23f2efe9%22/%3E%3Cpolygon%20points%3D%2249%2C19%2034%2C32%2049%2C45%2049%2C37.5%2042.5%2C32%2049%2C26.5%22%20fill%3D%22%23ff4a1f%22/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="SPARRING">
 <meta name="mobile-web-app-capable" content="yes">
@@ -518,6 +518,49 @@ button[disabled]{opacity:.55}
 .verify-status.ok{background:rgba(47,191,143,.10);border:1px solid rgba(47,191,143,.45);color:#b9f4d2}
 .verify-status.error{background:rgba(255,74,31,.12);border:1px solid rgba(255,74,31,.45);color:#ffb59d}
 .verify-privacy{margin-top:12px}
+
+/* --- v4.11 · seguridad: bloquear, reportar, borrar cuenta, legal --- */
+.safety-row{display:flex;gap:10px;margin-top:14px}
+.safety-row button{flex:1;background:transparent;border:1px solid var(--line-strong);color:var(--bone-dim);border-radius:6px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:11px 8px}
+.safety-row button:active{background:rgba(242,239,233,.09)}
+.safety-row .danger-link{color:#ffb59d;border-color:rgba(255,74,31,.45)}
+.legal-links{display:flex;gap:18px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.legal-links button{background:none;color:var(--bone-faint);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;padding:8px 2px;text-decoration:underline;text-underline-offset:3px}
+.safety-card{border:1px solid var(--line-strong);border-radius:12px;background:linear-gradient(165deg,var(--carbon-3),var(--carbon-2));padding:16px;margin-top:16px}
+.safety-card h3{margin:0 0 8px;font-size:16px;color:var(--bone)}
+.safety-card p,.safety-card li{color:var(--bone-dim);font-size:13.5px;line-height:1.6}
+.safety-card ul{margin:8px 0 0;padding-left:18px}
+.safety-status{border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.55;margin-top:14px}
+.safety-status.ok{background:rgba(47,191,143,.10);border:1px solid rgba(47,191,143,.45);color:#b9f4d2}
+.safety-status.warn{background:rgba(232,179,75,.10);border:1px solid rgba(232,179,75,.4);color:#f3d9a4}
+.safety-status.error{background:rgba(255,74,31,.12);border:1px solid rgba(255,74,31,.45);color:#ffb59d}
+.blocked-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.blocked-item:first-child{border-top:0}
+.blocked-item .who{flex:1;min-width:0}
+.blocked-item .who b{display:block;color:var(--bone);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blocked-item .who span{color:var(--bone-faint);font-size:12px}
+.blocked-item button{background:transparent;border:1px solid var(--line-strong);color:var(--bone);border-radius:6px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:10px 12px;flex:none}
+.danger-zone{border-color:rgba(255,74,31,.45)}
+.danger-btn{background:transparent;border:1px solid rgba(255,74,31,.6);color:#ffb59d;width:100%}
+.danger-btn:disabled{opacity:.45}
+.delete-panel{display:none;margin-top:14px}
+.delete-panel.show{display:block}
+.delete-panel input{width:100%;padding:14px;border-radius:8px;border:1px solid var(--line-strong);background:var(--carbon-2);color:var(--bone);font-size:16px;margin-top:8px;text-transform:uppercase}
+.legal-body h3{color:var(--bone);font-size:16px;margin:22px 0 6px}
+.legal-body p,.legal-body li{color:var(--bone-dim);font-size:14px;line-height:1.65}
+.legal-body ul{padding-left:18px;margin:6px 0}
+.sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:220;display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop[hidden]{display:none}
+.sheet{width:min(100vw,430px);max-height:88vh;overflow-y:auto;background:#12151b;border:1px solid var(--line-strong);border-radius:18px 18px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet h3{margin:0 36px 8px 0;font-size:20px;color:var(--bone)}
+.sheet p{color:var(--bone-dim);font-size:14px;line-height:1.6}
+.sheet-close{position:absolute;top:14px;right:14px;background:none;color:var(--bone-dim);font-size:18px;padding:8px;line-height:1}
+.sheet-wrap{position:relative}
+.sheet .field select,.sheet .field textarea{width:100%;padding:13px;border-radius:8px;border:1px solid var(--line-strong);background:var(--carbon-2);color:var(--bone);font-size:15px}
+.sheet .field textarea{min-height:84px;resize:vertical;font-family:var(--ui)}
+.sheet-check{display:flex;gap:10px;align-items:flex-start;color:var(--bone-dim);font-size:14px;line-height:1.5;margin:14px 0}
+.sheet-check input{width:20px;height:20px;flex:none;margin-top:1px}
+.sql-link{display:inline-block;margin-top:10px;color:var(--bone-faint);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -558,7 +601,11 @@ button[disabled]{opacity:.55}
     <button class="secondary" type="button" onclick="openAuth('login')" data-es="Ya tengo cuenta · Iniciar sesión" data-en="I have an account · Log in">Ya tengo cuenta · Iniciar sesión</button>
     <div class="or-row" data-es="o" data-en="or">o</div>
     <button class="secondary demo-entry" type="button" onclick="enterDemoMode()" data-es="Entrar a la demo (sin cuenta)" data-en="Enter the demo (no account)">Entrar a la demo (sin cuenta)</button>
-    <p class="sub" style="font-size:13px" data-es="v4.10 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil." data-en="v4.10 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. 18+ ID verification is optional, in Edit profile.">v4.10 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil.</p>
+    <p class="sub" style="font-size:13px" data-es="v4.11 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Seguridad nueva: bloquear, reportar, borrar cuenta y textos de privacidad/términos en Perfil. La verificación +18 con documento es opcional, en Editar perfil." data-en="v4.11 · Real account with email confirmation, or a local no-account demo. New safety tools: block, report, delete account and privacy/terms texts in Profile. 18+ ID verification is optional, in Edit profile.">v4.11 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Seguridad nueva: bloquear, reportar, borrar cuenta y textos de privacidad/términos en Perfil. La verificación +18 con documento es opcional, en Editar perfil.</p>
+  </div>
+  <div class="legal-links">
+    <button type="button" onclick="openLegal('privacy','welcome')" data-es="Privacidad" data-en="Privacy">Privacidad</button>
+    <button type="button" onclick="openLegal('terms','welcome')" data-es="Términos" data-en="Terms">Términos</button>
   </div>
   <div class="hero-foot">Auckland · Aotearoa New Zealand</div>
 </section>
@@ -567,7 +614,7 @@ button[disabled]{opacity:.55}
 <section id="auth" class="screen">
   <button onclick="go('welcome')" style="background:none;color:#aaa;padding:0">← Volver</button>
   <div class="logo">SPARRING</div>
-  <div class="tag" data-es="Cuenta real · v4.10" data-en="Real account · v4.10">Cuenta real · v4.10</div>
+  <div class="tag" data-es="Cuenta real · v4.11" data-en="Real account · v4.11">Cuenta real · v4.11</div>
 
   <div id="authMain">
     <div class="auth-tabs" role="tablist">
@@ -624,6 +671,10 @@ button[disabled]{opacity:.55}
     </form>
   </div>
   <p class="hint" id="authHint" style="margin-top:18px" data-es="El documento es opcional: podés verificar tu +18 después, desde Editar perfil. Google login todavía no está activo." data-en="ID is optional: you can verify your 18+ later, from Edit profile. Google login is not active yet.">El documento es opcional: podés verificar tu +18 después, desde Editar perfil. Google login todavía no está activo.</p>
+  <div class="legal-links" style="justify-content:flex-start;margin-top:6px">
+    <button type="button" onclick="openLegal('privacy','auth')" data-es="Privacidad" data-en="Privacy">Privacidad</button>
+    <button type="button" onclick="openLegal('terms','auth')" data-es="Términos" data-en="Terms">Términos</button>
+  </div>
 
 
   <div id="authCheckEmail" style="display:none">
@@ -817,6 +868,10 @@ button[disabled]{opacity:.55}
       <div class="chips" id="cChips"></div>
       <div id="cWarn"></div>
       <button class="infolink" onclick="openCandidateProfile(candidates[idx].name)" style="margin-top:10px" data-es="Ver perfil completo ›" data-en="See full profile ›">Ver perfil completo ›</button>
+      <div class="safety-row" id="cardSafetyRow" style="display:none">
+        <button type="button" data-safety-report onclick="openReportSheet('card')">⚠️ Reportar</button>
+        <button type="button" class="danger-link" data-safety-block onclick="openBlockSheet('card')">⛔ Bloquear</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1054,6 +1109,7 @@ button[disabled]{opacity:.55}
   </div>
 
   <div class="stack" style="margin-top:28px">
+    <button class="secondary" id="safetyBtn" type="button" onclick="openSafety('my_profile')" data-es="🛡️ Seguridad y privacidad · v4.11" data-en="🛡️ Safety &amp; privacy · v4.11">🛡️ Seguridad y privacidad · v4.11</button>
     <button class="secondary" id="logoutBtn" onclick="logoutApp()">Salir de la demo</button>
   </div>
 </section>
@@ -1115,7 +1171,11 @@ button[disabled]{opacity:.55}
 <h2 style="font-size:16px;margin-top:22px">Historial de sparring</h2>
 <div class="histsum" id="pHistSum"></div>
 <div class="hist-list" id="pHistList"></div>
-<div class="stack" style="margin-top:30px"><button class="secondary" onclick="finishSwipe(-1);go('discover')">✕ Descartar</button><button class="primary" onclick="finishSwipe(1)">🥊 Conectar</button></div>
+<div class="safety-row" id="profileSafetyRow" style="display:none;margin-top:26px">
+  <button type="button" data-safety-report onclick="openReportSheet('profile')">⚠️ Reportar</button>
+  <button type="button" class="danger-link" data-safety-block onclick="openBlockSheet('profile')">⛔ Bloquear</button>
+</div>
+<div class="stack" style="margin-top:18px"><button class="secondary" onclick="finishSwipe(-1);go('discover')">✕ Descartar</button><button class="primary" onclick="finishSwipe(1)">🥊 Conectar</button></div>
 </section>
 
 <!-- MATCH SCREEN -->
@@ -1130,6 +1190,10 @@ button[disabled]{opacity:.55}
     <h2 style="margin-top:5px" id="mName" translate="no">Nombre</h2>
     <button class="primary" id="matchChatBtn" onclick="openChat(currentMatchName)">Comenzar a chatear</button>
     <button class="secondary" id="matchKeepBtn" style="margin-top:10px" onclick="go('discover')">Seguir descubriendo</button>
+    <div class="safety-row" id="matchSafetyRow" style="display:none">
+      <button type="button" data-safety-report onclick="openReportSheet('match')">⚠️ Reportar</button>
+      <button type="button" class="danger-link" data-safety-block onclick="openBlockSheet('match')">⛔ Bloquear</button>
+    </div>
   </div>
 </section>
 
@@ -1154,6 +1218,10 @@ button[disabled]{opacity:.55}
   </div>
 
   <div class="stack" style="margin-top:12px"><button class="secondary" id="chatSessionBtn" onclick="go('session')">📅 Organizar sesión de sparring</button></div>
+  <div class="safety-row" id="chatSafetyRow" style="display:none">
+    <button type="button" data-safety-report onclick="openReportSheet('chat')">⚠️ Reportar</button>
+    <button type="button" class="danger-link" data-safety-block onclick="openBlockSheet('chat')">⛔ Bloquear</button>
+  </div>
 </section>
 
 <!-- ARRANGE SESSION SCREEN -->
@@ -1260,6 +1328,73 @@ button[disabled]{opacity:.55}
 </section>
 
 <section id="result" class="screen center"><div style="margin-top:55px;font-size:60px">📈</div><div><span class="flow-badge demo" id="resultFlowBadge">Demo</span></div><h1 id="resultTitle">Sesión registrada</h1><p class="sub" id="resultSub">Tu valor se ha actualizado positivamente.</p><button class="primary" id="resultBtn" onclick="go('discover')" style="margin-top:25px">Buscar otro compañero</button><button class="secondary" id="resultMatchesBtn" onclick="go('matches_tab')" style="margin-top:10px">Ver mis matches</button></section>
+
+
+<!-- v4.11 · SEGURIDAD Y PRIVACIDAD -->
+<section id="safety" class="screen">
+  <button id="safetyBackBtn" type="button" onclick="safetyBack()" style="background:none;color:#aaa;padding:0">← Volver</button>
+  <div class="logo">SPARRING</div>
+  <div class="tag" id="safetyTag">SEGURIDAD · v4.11</div>
+  <h2 id="safetyTitle">Seguridad y privacidad</h2>
+  <p class="sub" id="safetySub"></p>
+  <div id="safetyStatus"></div>
+
+  <div class="safety-card">
+    <h3 id="blockedTitle">Personas bloqueadas</h3>
+    <p id="blockedNote"></p>
+    <div id="blockedList"></div>
+  </div>
+
+  <div class="safety-card">
+    <h3 id="safetyTipsTitle">Antes de entrenar</h3>
+    <ul id="safetyTips"></ul>
+  </div>
+
+  <div class="safety-card">
+    <h3 id="legalCardTitle">Privacidad y términos</h3>
+    <p id="legalCardText"></p>
+    <div class="stack" style="margin-top:14px">
+      <button class="secondary" type="button" id="privacyBtn" onclick="openLegal('privacy','safety')">Política de privacidad</button>
+      <button class="secondary" type="button" id="termsBtn" onclick="openLegal('terms','safety')">Términos de uso</button>
+    </div>
+    <a class="sql-link" id="sqlLink" href="assets/sparring-seguridad-v4.11.sql" download>SQL del servidor · para el operador</a>
+  </div>
+
+  <div class="safety-card danger-zone">
+    <h3 id="deleteTitle">Borrar cuenta</h3>
+    <p id="deleteText"></p>
+    <button class="danger-btn" type="button" id="deleteToggleBtn" onclick="toggleDeletePanel()">Borrar mi cuenta</button>
+    <div class="delete-panel" id="deletePanel">
+      <p id="deleteConfirmText"></p>
+      <label for="deleteWord" id="deleteWordLabel" style="font-size:11px;color:#999;display:block;margin-top:12px">ESCRIBÍ BORRAR PARA CONFIRMAR</label>
+      <input id="deleteWord" autocomplete="off" autocapitalize="characters" oninput="checkDeleteWord()">
+      <div id="deleteStatus"></div>
+      <div class="stack" style="margin-top:16px">
+        <button class="danger-btn" type="button" id="deleteConfirmBtn" disabled onclick="confirmDeleteAccount()">Borrar definitivamente</button>
+        <button class="secondary" type="button" id="deleteCancelBtn" onclick="toggleDeletePanel(false)">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- v4.11 · TEXTO LEGAL (privacidad / términos) -->
+<section id="legal" class="screen">
+  <button id="legalBackBtn" type="button" onclick="legalBack()" style="background:none;color:#aaa;padding:0">← Volver</button>
+  <div class="logo">SPARRING</div>
+  <div class="tag" id="legalTag">SPARRING · v4.11</div>
+  <h2 id="legalTitle">Privacidad</h2>
+  <p class="sub" id="legalUpdated"></p>
+  <div class="legal-body" id="legalBody"></div>
+</section>
+
+<!-- v4.11 · HOJA DE REPORTE / BLOQUEO -->
+<div class="sheet-backdrop" id="safetySheet" hidden>
+  <div class="sheet sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-close" type="button" id="sheetCloseBtn" onclick="closeSafetySheet()" aria-label="Cerrar">✕</button>
+    <h3 id="sheetTitle"></h3>
+    <div id="sheetBody"></div>
+  </div>
+</div>
 
 <!-- BOTTOM NAVIGATION BAR -->
 <div class="nav" id="bottomNav">
@@ -2033,6 +2168,7 @@ if(saved.chatDatabase) chatDatabase=saved.chatDatabase;
 let likedMatches=Array.isArray(saved.likedMatches)?saved.likedMatches:['Mike','Sarah'];
 let reservations=saved.reservations||{};
 let reports=Array.isArray(saved.reports)?saved.reports:[];
+window.sparringDemoReports=function(){return reports;}; /* v4.11: reporte demo desde Seguridad */
 let onboardingComplete=!!saved.onboardingComplete;
 let lastPassed=null, swipeAnimating=false, feedbackSubmitted=false, currentSession=null;
 function persist(){
@@ -2409,7 +2545,7 @@ function enhanceUI(){
     $$('#discover .actions .circle').forEach((b,i)=>b.setAttribute('aria-label',labels[i]));
   }
   $$('[data-avatar]').forEach(img=>{const c=candidateByName(img.dataset.avatar);if(c&&c.photos[0].img)img.src=c.photos[0].img;});
-  const logout=document.querySelector('#my_profile .stack .secondary');
+  const logout=document.getElementById('logoutBtn');
   if(logout)logout.onclick=logoutApp;
   const verifyBox=$('idbox');
   if(verifyBox&&!document.querySelector('.privacy-note')){
@@ -2892,6 +3028,7 @@ QueryBuilder.prototype.select=function(cols){
 };
 QueryBuilder.prototype.insert=function(row){ this.method='POST'; this.body=row; return this; };
 QueryBuilder.prototype.update=function(patch){ this.method='PATCH'; this.body=patch; return this; };
+QueryBuilder.prototype.delete=function(){ this.method='DELETE'; this.body=null; return this; };
 QueryBuilder.prototype.upsert=function(row,opts){
   this.method='POST'; this.body=row; this.isUpsert=true;
   this.onConflict=(opts&&opts.onConflict)||null; return this;
@@ -2966,6 +3103,16 @@ function storageBucket(bucket){
       try{
         var res=await apiFetch('/storage/v1/object/'+encodedBucket+'/'+encodePath(path),
           {method:'POST',headers:headers,body:blob});
+        var body=await parseBody(res);
+        if(!res.ok) return {data:null,error:normalizeError(res.status,body)};
+        return {data:body,error:null};
+      }catch(e){ return {data:null,error:asError(e)}; }
+    },
+    remove:async function(path){
+      try{
+        var res=await apiFetch('/storage/v1/object/'+encodedBucket,{method:'DELETE',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({prefixes:[path]})});
         var body=await parseBody(res);
         if(!res.ok) return {data:null,error:normalizeError(res.status,body)};
         return {data:body,error:null};
@@ -3845,6 +3992,7 @@ async function saveRealProfile(){
 }
 async function enterRealApp(){
   await loadOwnProfile();
+  await loadBlocks(false); /* bloqueos antes de pintar Descubrir/Matches */
   refreshSessionBox(); refreshModeTexts();
   /* Limpiar ya todo rastro demo del DOM (Matches y mazo de Descubrir)
      y dejar pintados los estados reales de carga ANTES de mostrar
@@ -3869,6 +4017,7 @@ window.logoutApp=async function(){
     realCandidates=[]; realDiscoverState='idle';
     realMatches=[]; sentInterests={}; realMatchesState='idle'; serverUpdateMissing=false;
     currentRealChat=null; realChatMessages=[]; realSessions=[]; currentRealSession=null;
+    blockedReal={}; blocksServerState='unknown';
     flowKind='demo'; stopChatPolling();
     Object.assign(userProfile,JSON.parse(JSON.stringify(demoSnapshot)));
     setMode('demo');
@@ -4010,7 +4159,8 @@ window.applyFilters=function(){
     userPreferences.distance=maxDist;
     var matchedIds={}; realMatches.forEach(function(m){ matchedIds[m.partnerId]=true; });
     candidates=realCandidates.filter(function(c){
-      return !matchedIds[c.userId]
+      return !isBlockedRealId(c.userId)
+        &&!matchedIds[c.userId]
         &&(userPreferences.gender==='Todos'||c.gender===userPreferences.gender)
         &&(userPreferences.discipline==='Todas'||c.discipline===userPreferences.discipline)
         &&(currentIntensityFilter==='All'||c.intensity===currentIntensityFilter);
@@ -4020,6 +4170,12 @@ window.applyFilters=function(){
     return;
   }
   baseApplyFilters();
+  /* Demo: los bloqueados tampoco aparecen en Descubrir. */
+  var visible=candidates.filter(function(c){ return c.empty||!isBlockedDemoName(c.name); });
+  if(visible.length!==candidates.length){
+    candidates=visible.length?visible:[{empty:true,name:t('Sin resultados','No results'),gender:'',age:0,discipline:'',level:'',weight:'',dist:'',days:'',intensity:'',pct:0,badge:'self',badgeLabel:'',flagged:false,bio:t('No hay perfiles para mostrar. Revisá tus filtros o tus bloqueados en Perfil > Seguridad y privacidad.','No profiles to show. Check your filters or your blocked list in Profile > Safety & privacy.'),stats:{},achievements:[],gym:'',photos:[{emoji:'🔍',cap:t('Ajusta tus preferencias','Adjust your preferences')}],history:[]}];
+    idx=0; renderCard();
+  }
 };
 var baseRenderCard=window.renderCard;
 window.renderCard=function(){
@@ -4032,11 +4188,13 @@ window.renderCard=function(){
       ?t('INTERÉS ENVIADO · ESPERANDO RESPUESTA','INTEREST SENT · WAITING FOR A REPLY')
       :t('PERFIL REAL','REAL PROFILE');
     if(c.hideAge) $('cName').innerHTML=c.name+' <span class="badge '+esc(c.badge)+'">'+c.badgeLabel+'</span>';
+    refreshSafetyRows();
     $('cChips').innerHTML=(c.chips||[]).map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('');
   }else if(isReal()&&c.age){
     var badgeEl=document.querySelector('#cName .badge');
     if(badgeEl&&badgeEl.textContent.indexOf('DEMO')<0) badgeEl.textContent=badgeEl.textContent+' · DEMO';
   }
+  refreshSafetyRows();
 };
 var baseFinishSwipe=window.finishSwipe;
 window.finishSwipe=function(dir){
@@ -4064,7 +4222,7 @@ window.finishSwipe=function(dir){
 var baseRenderProfile=window.renderProfile;
 window.renderProfile=function(){
   var c=realCandidates.find(function(x){return x.key===activeCandidateName;});
-  if(!isReal()||!c){ baseRenderProfile(); return; }
+  if(!isReal()||!c){ baseRenderProfile(); refreshSafetyRows(); return; }
   $('pHero').innerHTML=(c.photos[0]&&c.photos[0].img)?'<img src="'+esc(c.photos[0].img)+'" alt="">':'<div class="big-emoji">🥊</div>';
   $('pName').textContent=c.raw.name+(c.hideAge?'':', '+c.age);
   $('pSub').textContent=[c.raw.discipline,c.raw.level,c.raw.weight].filter(Boolean).join(' · ');
@@ -4076,6 +4234,7 @@ window.renderProfile=function(){
   $('pGym').textContent=t('Sin gimnasio declarado.','No gym declared.');
   $('pHistSum').innerHTML='<div><b>'+c.sessionsCount+'</b><span>'+t('Sesiones','Sessions')+'</span></div>';
   $('pHistList').innerHTML='';
+  refreshSafetyRows();
 };
 var baseRenderMatches=window.renderMatches;
 window.renderMatches=function(){
@@ -4084,6 +4243,9 @@ window.renderMatches=function(){
   if(!isReal()){
     baseRenderMatches();
     var demoBox=$('dynamicMatches'); if(!demoBox) return;
+    [].slice.call(demoBox.querySelectorAll('[data-chat]')).forEach(function(el){
+      if(isBlockedDemoName(el.dataset.chat)) el.remove();
+    });
     if(histTitle) histTitle.style.display='';
     if(histList) histList.style.display='';
     demoBox.innerHTML='<div class="match-section">'+t('Matches demo','Demo matches')+'</div>'+demoBox.innerHTML;
@@ -4108,12 +4270,12 @@ window.renderMatches=function(){
   html+='<div class="match-section">'+t('Matches reales','Real matches')+'</div>';
   if((realMatchesState==='loading'||realMatchesState==='idle')&&!realMatches.length)
     html+='<div class="match-empty">'+t('Cargando tus matches…','Loading your matches…')+'</div>';
-  else if(!realMatches.length)
+  else if(!realMatches.filter(function(m){ return !isBlockedRealId(m.partnerId); }).length)
     html+='<div class="match-empty">'+t('Todavía no tenés matches reales. Conectá con un atleta real en Descubrir: si también te acepta, acá aparece el match para chatear.','You have no real matches yet. Connect with a real athlete in Discover: if they accept you too, the match appears here so you can chat.')+'</div>';
   else
-    html+=realMatches.map(realMatchItem).join('');
+    html+=realMatches.filter(function(m){ return !isBlockedRealId(m.partnerId); }).map(realMatchItem).join('');
   var matchedIds={}; realMatches.forEach(function(m){ matchedIds[m.partnerId]=true; });
-  var interests=Object.keys(sentInterests).filter(function(id){ return !matchedIds[id]; });
+  var interests=Object.keys(sentInterests).filter(function(id){ return !matchedIds[id]&&!isBlockedRealId(id); });
   if(interests.length)
     html+='<div class="match-section">'+t('Intereses enviados','Interests sent')+'</div>'+interests.map(interestItem).join('');
   /* En cuenta real no se pintan matches demo: quedan solo en la demo
@@ -4447,6 +4609,10 @@ window.go=function(id){
   if(id==='matches_tab') renderMatches();
   if(id==='discover'&&isReal()){ loadDiscoverReal(false); applyFilters(); }
   baseGo(id);
+  /* La navegación base repinta Matches con el render demo local: el
+     render final es este, que filtra bloqueados (y en cuenta real
+     pinta matches reales, nunca demo). */
+  if(id==='matches_tab') renderMatches();
   if(id==='matches_tab'&&isReal()) loadRealSocial(false);
   if(id==='chat'&&flowKind==='real'&&currentRealChat){ loadRealChat(); startChatPolling(); }
   if(id==='waiting'&&flowKind==='real') startChatPolling();
@@ -4455,6 +4621,16 @@ window.go=function(id){
   if(['match','chat','session','waiting','confirmed','rating','result'].indexOf(id)>=0) refreshFlowTexts();
   if(id==='welcome') refreshSessionBox();
   if(id==='auth') refreshAuthTexts();
+  if(id==='safety'||id==='legal'){
+    var fromPublic=(id==='legal'&&(legalFrom==='welcome'||legalFrom==='auth'))
+      ||(id==='safety'&&safetyFrom==='welcome');
+    var nav=$('bottomNav');
+    if(nav) nav.classList.toggle('visible',!fromPublic);
+    var np=$('nav_profile'); if(np&&!fromPublic) np.classList.add('active-nav');
+  }
+  if(id==='safety') renderSafety();
+  if(id==='legal') renderLegal();
+  if(id==='chat'||id==='match'||id==='profile'||id==='discover') refreshSafetyRows();
 };
 var baseSetLang=window.setLang;
 window.setLang=function(next){
@@ -4468,6 +4644,9 @@ window.setLang=function(next){
   if(active&&active.id==='matches_tab') renderMatches();
   if(active&&active.id==='chat') renderChatMessages();
   if(active&&active.id==='my_profile') renderMyProfile();
+  if(active&&active.id==='safety') renderSafety();
+  if(active&&active.id==='legal') renderLegal();
+  refreshSafetyRows();
   refreshVerifyCard();
 };
 
@@ -4676,6 +4855,11 @@ async function loadRealSocial(){
 }
 async function connectReal(c){
   if(connectBusy) return;
+  if(isBlockedRealId(c.userId)){
+    toast(t('Bloqueaste a esta persona. Desbloqueala en Perfil > Seguridad y privacidad para conectar.',
+            'You blocked this person. Unblock them in Profile > Safety & privacy to connect.'),'error');
+    return;
+  }
   var existing=realMatches.filter(function(m){return m.partnerId===c.userId;})[0];
   if(existing){ openRealChat(existing); return; }
   if(!c.userId){
@@ -4785,6 +4969,11 @@ window.openRealChatById=function(matchId){
 
 /* ---------- Chat real (messages) + demo simulado ---------- */
 function openRealChat(match){
+  if(isBlockedRealId(match.partnerId)){
+    toast(t('Bloqueaste a esta persona: el chat está oculto. Desbloqueala en Perfil > Seguridad y privacidad.',
+            'You blocked this person: the chat is hidden. Unblock them in Profile > Safety & privacy.'),'error');
+    go('matches_tab'); return;
+  }
   flowKind='real';
   currentRealChat={matchId:match.matchId,partnerId:match.partnerId,name:match.name,candidate:match.candidate};
   currentChatPartner=match.name;
@@ -4943,6 +5132,11 @@ async function pollTick(){
 /* Demo: abrir chat con saludo simulado y respuestas rotativas */
 var baseOpenChat=window.openChat;
 window.openChat=function(name){
+  if(isBlockedDemoName(name)){
+    toast(t('Bloqueaste a esta persona: el chat está oculto. Desbloqueala en Perfil > Seguridad y privacidad.',
+            'You blocked this person: the chat is hidden. Unblock them in Profile > Safety & privacy.'),'error');
+    go('matches_tab'); return;
+  }
   flowKind='demo'; currentRealChat=null; stopChatPolling();
   baseOpenChat(name);
   if(chatDatabase[name]&&!chatDatabase[name].messages.length){
@@ -4962,6 +5156,14 @@ window.renderChatMessages=function(){
 window.sendChatMessage=async function(){
   var input=$('chatInput'), text=input.value.trim().slice(0,1000);
   if(!text) return;
+  if(flowKind==='real'&&currentRealChat&&isBlockedRealId(currentRealChat.partnerId)){
+    toast(t('Bloqueaste a esta persona: no podés escribirle.','You blocked this person: you cannot message them.'),'error');
+    return;
+  }
+  if(flowKind!=='real'&&isBlockedDemoName(currentChatPartner)){
+    toast(t('Bloqueaste a esta persona: no podés escribirle.','You blocked this person: you cannot message them.'),'error');
+    return;
+  }
   if(flowKind==='real'&&currentRealChat){
     input.value='';
     var optimistic={id:'tmp'+Date.now(),match_id:currentRealChat.matchId,
@@ -5138,6 +5340,589 @@ window.submitFeedbackAndReview=async function(){
     toast(t('Sesión marcada como completada.','Session marked as completed.'),'success');
   go('result');
 };
+
+/* ---------- v4.11 · Seguridad: bloquear, reportar, borrar cuenta, legal ----------
+   Bloqueo: si la tabla `blocks` existe en Supabase, el bloqueo vive en el
+   servidor (y migra los bloqueos locales al aplicarse el SQL). Si todavía
+   no existe, el bloqueo se guarda solo en este dispositivo y la app lo
+   dice con todas las letras: nunca finge un bloqueo en el servidor.
+   SQL listo para pegar en Supabase: assets/sparring-seguridad-v4.11.sql
+   (enlace de descarga en Perfil > Seguridad y privacidad).
+   Reporte real: tabla `reports` existente. Borrar cuenta: RPC
+   delete_own_account si está aplicada; si no, borra perfil+foto y avisa
+   que el acceso por email queda hasta aplicar la actualización. */
+var blockedReal={};   /* userId -> {name,at,server} */
+var blockedDemo={};   /* nombre demo -> {name,at} */
+var blocksServerState='unknown'; /* unknown|loading|ready|missing|error */
+var blocksLoadPromise=null;
+var safetyFrom='my_profile', legalKind='privacy', legalFrom='safety';
+var sheetTarget=null, deletePanelOpen=false, deleteBusy=false;
+try{ blockedDemo=JSON.parse(localStorage.getItem('sparring-v411-blocks-demo')||'{}')||{}; }catch(e){ blockedDemo={}; }
+function blocksLocalKey(){ return session&&session.user?'sparring-v411-blocks-'+session.user.id:null; }
+function saveBlockedLocal(){
+  try{ localStorage.setItem('sparring-v411-blocks-demo',JSON.stringify(blockedDemo)); }catch(e){}
+  var k=blocksLocalKey();
+  if(k){ try{ localStorage.setItem(k,JSON.stringify(blockedReal)); }catch(e){} }
+}
+function readBlockedLocal(){
+  var k=blocksLocalKey(); if(!k) return {};
+  try{ return JSON.parse(localStorage.getItem(k)||'{}')||{}; }catch(e){ return {}; }
+}
+function isBlockedRealId(id){ return !!(id&&blockedReal[id]); }
+function isBlockedDemoName(name){ return !!(name&&blockedDemo[name]); }
+function isMissingTable(error,table){
+  if(!error) return false;
+  var code=String(error.code||''), msg=String(error.message||'').toLowerCase();
+  return code==='PGRST205'||code==='42P01'
+    ||(msg.indexOf(table)>=0&&(msg.indexOf('could not find')>=0||msg.indexOf('does not exist')>=0||msg.indexOf('schema cache')>=0));
+}
+async function loadBlocks(force){
+  if(!isReal()||!session||!session.user) return;
+  if(blocksLoadPromise) return blocksLoadPromise;
+  if(!force&&blocksServerState==='ready') return;
+  /* Primero lo local: el filtro aplica ya, sin esperar al servidor. */
+  var local=readBlockedLocal();
+  Object.keys(local).forEach(function(id){ if(!blockedReal[id]) blockedReal[id]=local[id]; });
+  blocksServerState='loading';
+  blocksLoadPromise=(async function(){
+    try{
+      var res=await api.from('blocks').select('blocked_id,created_at')
+        .eq('blocker_id',session.user.id).limit(500);
+      if(res.error) throw res.error;
+      var serverIds={};
+      (res.data||[]).forEach(function(r){ serverIds[r.blocked_id]=r.created_at; });
+      /* Migración: bloqueos hechos en este dispositivo antes del SQL
+         suben al servidor en vez de perderse. */
+      var pending=Object.keys(blockedReal).filter(function(id){ return !serverIds[id]; });
+      for(var i=0;i<pending.length;i++){
+        var up=await api.from('blocks').upsert(
+          {blocker_id:session.user.id,blocked_id:pending[i]},
+          {onConflict:'blocker_id,blocked_id'});
+        if(!up.error) serverIds[pending[i]]=blockedReal[pending[i]].at||new Date().toISOString();
+      }
+      var next={};
+      Object.keys(serverIds).forEach(function(id){
+        next[id]={name:(blockedReal[id]&&blockedReal[id].name)||'',
+                  at:serverIds[id],server:true};
+      });
+      blockedReal=next; blocksServerState='ready'; saveBlockedLocal();
+      /* Nombres que falten (bloqueo hecho en otro dispositivo). */
+      var unnamed=Object.keys(blockedReal).filter(function(id){ return !blockedReal[id].name; });
+      if(unnamed.length){
+        try{
+          var pr=await api.from('perfiles_publicos').select('*').in('user_id',unnamed);
+          if(!pr.error)(pr.data||[]).forEach(function(row){
+            var c=mapRealCandidate(row);
+            if(c.userId&&blockedReal[c.userId]) blockedReal[c.userId].name=c.raw.name;
+          });
+          saveBlockedLocal();
+        }catch(e){ /* nombre genérico en la lista */ }
+      }
+    }catch(error){
+      blocksServerState=isMissingTable(error,'blocks')?'missing':'error';
+      if(blocksServerState==='error')
+        console.warn('SPARRING v4.11: no se pudieron cargar los bloqueos',error);
+    }finally{ blocksLoadPromise=null; }
+    refreshSafetyRows();
+    var active=document.querySelector('.screen.active');
+    if(active&&active.id==='safety') renderSafety();
+    if(active&&active.id==='matches_tab') renderMatches();
+    if(active&&active.id==='discover') applyFilters();
+  })();
+  return blocksLoadPromise;
+}
+function targetFromCandidate(c){
+  if(!c||c.empty||!c.age) return null;
+  if(c.real) return c.userId?{kind:'real',id:c.userId,name:(c.raw&&c.raw.name)||c.name}:null;
+  return {kind:'demo',id:c.name,name:c.name};
+}
+function targetFor(context){
+  if(context==='chat'){
+    if(flowKind==='real'&&currentRealChat)
+      return {kind:'real',id:currentRealChat.partnerId,name:currentRealChat.name};
+    if(currentChatPartner) return {kind:'demo',id:currentChatPartner,name:currentChatPartner};
+    return null;
+  }
+  if(context==='match'){
+    if(flowKind==='real'&&currentRealChat)
+      return {kind:'real',id:currentRealChat.partnerId,name:currentRealChat.name};
+    if(currentMatchName) return {kind:'demo',id:currentMatchName,name:currentMatchName};
+    return null;
+  }
+  if(context==='profile'){
+    var rc=realCandidates.filter(function(x){ return x.key===activeCandidateName; })[0];
+    if(rc) return targetFromCandidate(rc);
+    var dc=allCandidates.filter(function(x){ return x.name===activeCandidateName; })[0];
+    if(dc) return targetFromCandidate(dc);
+  }
+  return targetFromCandidate(candidates[idx]);
+}
+function targetBlocked(target){
+  if(!target) return false;
+  return target.kind==='real'?isBlockedRealId(target.id):isBlockedDemoName(target.id);
+}
+function refreshSafetyRows(){
+  [['cardSafetyRow','card'],['profileSafetyRow','profile'],
+   ['chatSafetyRow','chat'],['matchSafetyRow','match']].forEach(function(pair){
+    var row=$(pair[0]); if(!row) return;
+    var target=targetFor(pair[1]);
+    if(!target){ row.style.display='none'; return; }
+    row.style.display='flex';
+    var reportBtn=row.querySelector('[data-safety-report]');
+    var blockBtn=row.querySelector('[data-safety-block]');
+    if(reportBtn) reportBtn.textContent='⚠️ '+t('Reportar','Report');
+    if(blockBtn) blockBtn.textContent=targetBlocked(target)
+      ?t('Desbloquear','Unblock'):'⛔ '+t('Bloquear','Block');
+  });
+}
+function openSheet(title,html){
+  $('sheetTitle').textContent=title;
+  $('sheetBody').innerHTML=html;
+  $('safetySheet').hidden=false;
+  var first=$('sheetBody').querySelector('select,textarea,input,button');
+  if(first) setTimeout(function(){ first.focus(); },60);
+}
+window.closeSafetySheet=function(){ $('safetySheet').hidden=true; sheetTarget=null; };
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!$('safetySheet').hidden) window.closeSafetySheet();
+});
+$('safetySheet').addEventListener('click',function(e){
+  if(e.target===$('safetySheet')) window.closeSafetySheet();
+});
+var REPORT_REASONS=[
+  ['Acoso o mensajes inapropiados','Harassment or inappropriate messages'],
+  ['Comportamiento agresivo o faltas de respeto','Aggressive behaviour or disrespect'],
+  ['Exceso de fuerza / no respeta la intensidad acordada','Excessive force / ignores agreed intensity'],
+  ['Perfil falso o identidad no coincidente','Fake profile or mismatched identity'],
+  ['Spam o intento de estafa','Spam or scam attempt'],
+  ['Parece menor de 18 años','Appears to be under 18'],
+  ['Otro inconveniente de seguridad','Another safety concern']
+];
+window.openReportSheet=async function(context){
+  var target=targetFor(context); if(!target) return;
+  sheetTarget=target;
+  if(target.kind==='real'&&blocksServerState==='unknown') loadBlocks(false);
+  var options=REPORT_REASONS.map(function(r){
+    return '<option value="'+esc(r[0])+'">'+esc(t(r[0],r[1]))+'</option>';
+  }).join('');
+  openSheet(t('Reportar a ','Report ')+target.name,
+    '<p>'+esc(target.kind==='real'
+      ?t('El reporte se envía al equipo de Sparring con tu cuenta como remitente. La otra persona no ve quién lo envió.',
+         'The report is sent to the Sparring team from your account. The other person does not see who sent it.')
+      :t('Perfil de demostración: el reporte queda solo en este dispositivo y no se envía a ningún servidor.',
+         'Demo profile: the report stays on this device only and is not sent to any server.'))+'</p>'
+    +'<div class="field"><label>'+esc(t('MOTIVO','REASON'))+'</label>'
+    +'<select id="sheetReportReason">'+options+'</select></div>'
+    +'<div class="field"><label>'+esc(t('DETALLES (OPCIONAL)','DETAILS (OPTIONAL)'))+'</label>'
+    +'<textarea id="sheetReportDetails" maxlength="1000" placeholder="'
+    +esc(t('Contá brevemente qué pasó…','Briefly say what happened…'))+'"></textarea></div>'
+    +'<label class="sheet-check"><input type="checkbox" id="sheetReportBlock">'
+    +'<span>'+esc(t('También bloquear a esta persona (deja de aparecer en Descubrir, Matches y chat).',
+                     'Also block this person (they stop appearing in Discover, Matches and chat).'))+'</span></label>'
+    +'<div class="stack" style="margin-top:6px">'
+    +'<button class="primary" type="button" id="sheetReportBtn" onclick="submitSafetyReport()">'
+    +esc(target.kind==='real'?t('Enviar reporte','Send report'):t('Guardar reporte en la demo','Save report in the demo'))+'</button>'
+    +'<button class="secondary" type="button" onclick="closeSafetySheet()">'+esc(t('Cancelar','Cancel'))+'</button></div>');
+};
+window.submitSafetyReport=async function(){
+  var target=sheetTarget; if(!target) return;
+  var reason=$('sheetReportReason').value;
+  var details=$('sheetReportDetails').value.trim();
+  var alsoBlock=$('sheetReportBlock').checked;
+  var btn=$('sheetReportBtn'); busy(btn,true,t('Enviando…','Sending…'));
+  var sent=false;
+  try{
+    if(target.kind==='real'){
+      var res=await api.from('reports').insert({
+        reporter_id:session.user.id,reported_id:target.id,reason:reason,
+        details:details||t('(sin detalles)','(no details)'),status:'open'});
+      if(res.error) throw res.error;
+      sent=true;
+    }else{
+      var demoReports=window.sparringDemoReports?window.sparringDemoReports():null;
+      if(demoReports) demoReports.push({partner:target.name,reason:reason,details:details,at:new Date().toISOString()});
+      if(window.persistSparring) window.persistSparring();
+      sent=true;
+    }
+  }catch(error){
+    console.warn('SPARRING v4.11: reporte no enviado',error);
+    toast(t('No pudimos enviar el reporte: ','We could not send the report: ')
+      +((error&&error.message)||t('intentá de nuevo.','please try again.')),'error');
+  }finally{ busy(btn,false); }
+  if(!sent) return;
+  window.closeSafetySheet();
+  toast(target.kind==='real'
+    ?t('Reporte enviado. Gracias por cuidar la comunidad.','Report sent. Thanks for looking out for the community.')
+    :t('Reporte guardado solo en esta demo local.','Report saved in this local demo only.'),'success');
+  if(alsoBlock&&!targetBlocked(target)) await blockTarget(target,true);
+};
+window.openBlockSheet=async function(context){
+  var target=targetFor(context); if(!target) return;
+  if(targetBlocked(target)){ await unblockTarget(target); return; }
+  sheetTarget=target;
+  if(target.kind==='real'&&blocksServerState==='unknown') await loadBlocks(false);
+  var serverNote='';
+  if(target.kind==='real'&&blocksServerState==='missing')
+    serverNote='<div class="safety-status warn">'+esc(t(
+      'Todavía falta aplicar la actualización de bloqueos en el servidor: por ahora este bloqueo se guarda solo en este dispositivo. Igual deja de aparecer acá en Descubrir, Matches y chat.',
+      'The server block update still needs to be applied: for now this block is stored only on this device. They still stop appearing here in Discover, Matches and chat.'))+'</div>';
+  else if(target.kind==='real'&&blocksServerState==='error')
+    serverNote='<div class="safety-status warn">'+esc(t(
+      'No pudimos confirmar el estado del servidor: el bloqueo se guarda en este dispositivo y se reintenta al abrir la app.',
+      'We could not confirm the server state: the block is stored on this device and retried when the app opens.'))+'</div>';
+  openSheet(t('Bloquear a ','Block ')+target.name,
+    '<p>'+esc(t('Deja de aparecer en Descubrir, en tus Matches y en el chat, y no vas a poder conectar ni escribirle. Podés desbloquear cuando quieras desde Perfil > Seguridad y privacidad.',
+                'They stop appearing in Discover, in your Matches and in chat, and you will not be able to connect or message them. You can unblock anytime from Profile > Safety & privacy.'))+'</p>'
+    +serverNote
+    +'<div class="stack" style="margin-top:16px">'
+    +'<button class="danger-btn" type="button" id="sheetBlockBtn" onclick="confirmBlockTarget()">'
+    +esc(t('Bloquear','Block'))+'</button>'
+    +'<button class="secondary" type="button" onclick="closeSafetySheet()">'+esc(t('Cancelar','Cancel'))+'</button></div>');
+};
+window.confirmBlockTarget=async function(){
+  var target=sheetTarget; if(!target) return;
+  var btn=$('sheetBlockBtn'); busy(btn,true,t('Bloqueando…','Blocking…'));
+  window.closeSafetySheet();
+  await blockTarget(target,false);
+};
+async function blockTarget(target,fromReport){
+  var server=false, serverMissing=false;
+  if(target.kind==='real'){
+    blockedReal[target.id]={name:target.name,at:new Date().toISOString(),server:false};
+    saveBlockedLocal();
+    try{
+      var res=await api.from('blocks').upsert(
+        {blocker_id:session.user.id,blocked_id:target.id},
+        {onConflict:'blocker_id,blocked_id'});
+      if(res.error) throw res.error;
+      server=true; blocksServerState='ready';
+      blockedReal[target.id].server=true; saveBlockedLocal();
+    }catch(error){
+      serverMissing=isMissingTable(error,'blocks');
+      blocksServerState=serverMissing?'missing':'error';
+      console.warn('SPARRING v4.11: bloqueo solo local',error);
+    }
+  }else{
+    blockedDemo[target.id]={name:target.name,at:new Date().toISOString()};
+    saveBlockedLocal();
+  }
+  /* Efecto inmediato en toda la app. */
+  var active=document.querySelector('.screen.active');
+  var wasChat=active&&(active.id==='chat'||active.id==='match');
+  if(flowKind==='real'&&currentRealChat&&target.kind==='real'
+     &&currentRealChat.partnerId===target.id){
+    currentRealChat=null; stopChatPolling();
+  }
+  applyFilters(); renderMatches(); refreshSafetyRows();
+  if(wasChat) go('matches_tab');
+  else if(active&&active.id==='profile') go('discover');
+  if(target.kind==='real'&&!server){
+    toast(serverMissing
+      ?t(target.name+' quedó bloqueado en este dispositivo. El bloqueo en el servidor se activa al aplicar la actualización pendiente.',
+         target.name+' is blocked on this device. Server-side blocking turns on once the pending update is applied.')
+      :t(target.name+' quedó bloqueado en este dispositivo; no pudimos guardarlo en el servidor todavía.',
+         target.name+' is blocked on this device; we could not save it on the server yet.'),'info');
+  }else{
+    toast(t(target.name+' quedó bloqueado. Podés desbloquearlo en Perfil > Seguridad y privacidad.',
+            target.name+' is blocked. You can unblock them in Profile > Safety & privacy.'),'success');
+  }
+}
+async function unblockTarget(target){
+  if(target.kind==='real'){
+    if(blocksServerState==='unknown') await loadBlocks(false);
+    if(blocksServerState==='ready'){
+      try{
+        var res=await api.from('blocks').delete()
+          .eq('blocker_id',session.user.id).eq('blocked_id',target.id);
+        if(res.error) throw res.error;
+      }catch(error){
+        console.warn('SPARRING v4.11: no se pudo desbloquear en el servidor',error);
+        toast(t('No pudimos desbloquear en el servidor: ','We could not unblock on the server: ')
+          +((error&&error.message)||''),'error');
+        return;
+      }
+    }
+    delete blockedReal[target.id]; saveBlockedLocal();
+  }else{
+    delete blockedDemo[target.id]; saveBlockedLocal();
+  }
+  applyFilters(); renderMatches(); refreshSafetyRows();
+  var active=document.querySelector('.screen.active');
+  if(active&&active.id==='safety') renderSafety();
+  toast(t(target.name+' fue desbloqueado. Puede volver a aparecer en Descubrir.',
+          target.name+' was unblocked. They can appear in Discover again.'),'success');
+}
+window.openSafety=function(from){
+  safetyFrom=from||'my_profile';
+  deletePanelOpen=false;
+  go('safety');
+  if(isReal()) loadBlocks(false);
+};
+window.safetyBack=function(){ go(safetyFrom==='welcome'?'welcome':'my_profile'); };
+function sqlHref(){
+  var host=location.hostname;
+  var junto=/\.github\.io$/.test(host)||host==='localhost'||host==='127.0.0.1';
+  return (junto?'':'assets/')+'sparring-seguridad-v4.11.sql';
+}
+function renderSafety(){
+  var real=isReal()||!!session;
+  setText('safetyBackBtn','← Volver','← Back');
+  setText('safetyTag','SEGURIDAD · v4.11','SAFETY · v4.11');
+  setText('safetyTitle','Seguridad y privacidad','Safety & privacy');
+  $('safetySub').textContent=real
+    ?t('Bloqueá o reportá desde Descubrir, un perfil o el chat. Acá ves tus bloqueados, los textos legales y la opción de borrar tu cuenta.',
+       'Block or report from Discover, a profile or chat. Here you can see your blocked people, the legal texts and the option to delete your account.')
+    :t('Estás en la demo sin cuenta: los bloqueos y reportes quedan solo en este dispositivo. Acá ves tus bloqueados, los textos legales y la opción de borrar los datos de la demo.',
+       'You are in the no-account demo: blocks and reports stay on this device only. Here you can see your blocked people, the legal texts and the option to delete the demo data.');
+  var status='';
+  if(real&&blocksServerState==='ready')
+    status='<div class="safety-status ok">'+esc(t('Bloqueos guardados en tu cuenta: valen en cualquier dispositivo donde inicies sesión.',
+      'Blocks are saved to your account: they apply on any device where you sign in.'))+'</div>';
+  else if(real&&blocksServerState==='missing')
+    status='<div class="safety-status warn">'+esc(t('Falta aplicar la actualización de bloqueos en el servidor (SQL en el enlace de abajo, para el operador). Mientras tanto, tus bloqueos se guardan solo en este dispositivo y la persona igual deja de aparecer acá.',
+      'The server block update still needs to be applied (SQL in the link below, for the operator). Meanwhile your blocks are stored only on this device and the person still stops appearing here.'))+'</div>';
+  else if(real&&blocksServerState==='error')
+    status='<div class="safety-status warn">'+esc(t('No pudimos leer tus bloqueos del servidor. Se muestran los guardados en este dispositivo.',
+      'We could not read your blocks from the server. Showing the ones stored on this device.'))+'</div>';
+  else if(real)
+    status='<div class="safety-status warn">'+esc(t('Cargando tus bloqueos…','Loading your blocks…'))+'</div>';
+  $('safetyStatus').innerHTML=status;
+  setText('blockedTitle','Personas bloqueadas','Blocked people');
+  var entries=real
+    ?Object.keys(blockedReal).map(function(id){ return {kind:'real',id:id,name:blockedReal[id].name||t('Atleta','Athlete'),at:blockedReal[id].at,server:!!blockedReal[id].server}; })
+    :Object.keys(blockedDemo).map(function(name){ return {kind:'demo',id:name,name:name,at:blockedDemo[name].at,server:false}; });
+  $('blockedNote').textContent=entries.length
+    ?t('No aparecen en Descubrir, Matches ni chat. Desbloquear es reversible al instante.',
+       'They do not appear in Discover, Matches or chat. Unblocking takes effect right away.')
+    :t('Todavía no bloqueaste a nadie.','You have not blocked anyone yet.');
+  $('blockedList').innerHTML=entries.map(function(e){
+    var when=e.at?new Date(e.at).toLocaleDateString(lang()==='en'?'en-NZ':'es',{day:'numeric',month:'short',year:'numeric'}):'';
+    var where=real?(e.server?t('En tu cuenta','On your account'):t('Solo en este dispositivo','This device only')):t('Demo local','Local demo');
+    return '<div class="blocked-item"><div class="who"><b>'+esc(e.name)+'</b><span>'
+      +esc([where,when].filter(Boolean).join(' · '))+'</span></div>'
+      +'<button type="button" data-unblock-kind="'+esc(e.kind)+'" data-unblock-id="'+esc(e.id)+'">'
+      +esc(t('Desbloquear','Unblock'))+'</button></div>';
+  }).join('');
+  [].slice.call($('blockedList').querySelectorAll('[data-unblock-id]')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var entry=entries.filter(function(e){ return e.kind===btn.dataset.unblockKind&&e.id===btn.dataset.unblockId; })[0];
+      if(entry) unblockTarget(entry);
+    });
+  });
+  setText('safetyTipsTitle','Antes de entrenar','Before you train');
+  $('safetyTips').innerHTML=[
+    t('Acuerden disciplina, intensidad, rounds y equipamiento antes de empezar. Si alguien sube la intensidad sin acuerdo, paren y reporten.',
+      'Agree on discipline, intensity, rounds and gear before starting. If someone raises the intensity without agreement, stop and report it.'),
+    t('Primer encuentro: gimnasio o lugar público, con entrenador o gente alrededor.',
+      'First session: a gym or public place, with a coach or people around.'),
+    t('No compartas tu dirección, datos bancarios ni documentos por el chat.',
+      'Do not share your address, bank details or ID documents in chat.'),
+    t('Si algo te incomoda, bloqueá y reportá. No le debés explicaciones a nadie.',
+      'If anything makes you uncomfortable, block and report. You owe nobody an explanation.')
+  ].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('');
+  setText('legalCardTitle','Privacidad y términos','Privacy & terms');
+  $('legalCardText').textContent=t('Qué datos guarda Sparring, para qué, y las reglas de uso de la comunidad.',
+    'What data Sparring stores, what for, and the community rules.');
+  setText('privacyBtn','Política de privacidad','Privacy policy');
+  setText('termsBtn','Términos de uso','Terms of use');
+  var sql=$('sqlLink'); sql.href=sqlHref();
+  sql.textContent=t('SQL del servidor · para el operador','Server SQL · for the operator');
+  setText('deleteTitle',real?'Borrar cuenta':'Borrar datos de la demo',real?'Delete account':'Delete demo data');
+  $('deleteText').textContent=real
+    ?t('Borra tu perfil, tu foto y tu cuenta de acceso. Tus matches, chats y sesiones dejan de estar disponibles. No se puede deshacer.',
+       'Deletes your profile, your photo and your sign-in account. Your matches, chats and sessions stop being available. This cannot be undone.')
+    :t('Borra el perfil, fotos, matches y chats de la demo guardados en este dispositivo. No hay cuenta que borrar.',
+       'Deletes the demo profile, photos, matches and chats stored on this device. There is no account to delete.');
+  setText('deleteToggleBtn',real?'Borrar mi cuenta':'Borrar datos de la demo',real?'Delete my account':'Delete demo data');
+  $('deleteConfirmText').textContent=real
+    ?t('Esto es definitivo. Si solo querés dejar de aparecer, cerrar sesión no borra tu perfil: borralo acá.',
+       'This is final. If you only want to stop appearing, signing out does not delete your profile: delete it here.')
+    :t('Esto borra todo lo de la demo en este dispositivo y vuelve a empezar de cero.',
+       'This deletes everything from the demo on this device and starts over.');
+  setText('deleteWordLabel','ESCRIBÍ BORRAR PARA CONFIRMAR','TYPE DELETE TO CONFIRM');
+  setText('deleteConfirmBtn','Borrar definitivamente','Delete permanently');
+  setText('deleteCancelBtn','Cancelar','Cancel');
+  $('deletePanel').classList.toggle('show',deletePanelOpen);
+  checkDeleteWord();
+}
+window.toggleDeletePanel=function(open){
+  deletePanelOpen=(open===undefined)?!deletePanelOpen:!!open;
+  if(!deletePanelOpen){ $('deleteWord').value=''; $('deleteStatus').innerHTML=''; }
+  renderSafety();
+  if(deletePanelOpen) setTimeout(function(){ $('deleteWord').focus(); },60);
+};
+function checkDeleteWord(){
+  var input=$('deleteWord'), btn=$('deleteConfirmBtn');
+  if(!input||!btn) return;
+  var v=input.value.trim().toUpperCase();
+  btn.disabled=deleteBusy||!(v==='BORRAR'||v==='DELETE');
+}
+window.checkDeleteWord=checkDeleteWord;
+function clearLocalAccountData(){
+  try{
+    localStorage.removeItem('sparring-v4-mode');
+    localStorage.removeItem(RECOVERY_PENDING_KEY);
+    if(session&&session.user){
+      localStorage.removeItem(photoCacheKey(session.user.id));
+      localStorage.removeItem('sparring-v411-blocks-'+session.user.id);
+    }
+  }catch(e){}
+  blockedReal={}; blocksServerState='unknown';
+}
+function resetToWelcome(message){
+  session=null; profileRow=null; profileLoaded=false;
+  realCandidates=[]; realDiscoverState='idle';
+  realMatches=[]; sentInterests={}; realMatchesState='idle'; serverUpdateMissing=false;
+  currentRealChat=null; realChatMessages=[]; realSessions=[]; currentRealSession=null;
+  flowKind='demo'; stopChatPolling();
+  Object.assign(userProfile,JSON.parse(JSON.stringify(demoSnapshot)));
+  setMode('demo'); refreshSessionBox(); refreshModeTexts();
+  deletePanelOpen=false;
+  go('welcome');
+  toast(message,'success');
+}
+window.confirmDeleteAccount=async function(){
+  if(deleteBusy) return;
+  var real=isReal()||!!session;
+  if(!real){
+    try{
+      localStorage.removeItem('sparring-v35-demo-state');
+      localStorage.removeItem('sparring-v411-blocks-demo');
+      localStorage.removeItem('sparring-v4-mode');
+    }catch(e){}
+    toast(t('Datos de la demo borrados.','Demo data deleted.'),'success');
+    setTimeout(function(){ location.reload(); },600);
+    return;
+  }
+  deleteBusy=true; checkDeleteWord();
+  var btn=$('deleteConfirmBtn'); busy(btn,true,t('Borrando…','Deleting…'));
+  $('deleteStatus').innerHTML='';
+  try{
+    var rpc=await api.rpc('delete_own_account',{});
+    if(!rpc.error){
+      clearLocalAccountData();
+      try{ await api.auth.signOut(); }catch(e){}
+      resetToWelcome(t('Tu cuenta y tu perfil fueron borrados. Gracias por haber entrenado con Sparring.',
+                       'Your account and profile were deleted. Thanks for training with Sparring.'));
+      return;
+    }
+    var missing=isMissingTable(rpc.error,'delete_own_account')
+      ||String(rpc.error.code||'')==='PGRST202'
+      ||String(rpc.error.message||'').indexOf('delete_own_account')>=0;
+    if(!missing) throw rpc.error;
+    /* Sin RPC todavía: borrar perfil + foto de verdad, y decir qué queda. */
+    var uid=session.user.id, hadProfile=!!profileRow;
+    try{ await api.from('likes').delete().eq('from_user',uid); }catch(e){}
+    try{ await api.storage.from('fotos').remove(uid+'/perfil.jpg'); }catch(e){}
+    var del=await api.from('perfiles_atletas').delete().eq('user_id',uid).select('user_id');
+    if(del.error) throw del.error;
+    var deletedRows=Array.isArray(del.data)?del.data.length:0;
+    if(hadProfile&&deletedRows===0){
+      $('deleteStatus').innerHTML='<div class="safety-status error">'+esc(t(
+        'No pudimos borrar tu perfil: el servidor todavía no permite hacerlo desde la app. Tu cuenta sigue intacta. Falta aplicar la actualización del servidor (SQL en esta pantalla, para el operador) y volver a intentarlo.',
+        'We could not delete your profile: the server does not allow it from the app yet. Your account is untouched. The server update (SQL on this screen, for the operator) needs to be applied first, then try again.'))+'</div>';
+      return;
+    }
+    clearLocalAccountData();
+    try{ await api.auth.signOut(); }catch(e){}
+    resetToWelcome(t('Tu perfil y tu foto fueron borrados y ya no aparecés en Sparring. El acceso con tu email se elimina del todo cuando se aplique la actualización del servidor; si iniciás sesión antes, la app te va a pedir crear el perfil de nuevo.',
+                     'Your profile and photo were deleted and you no longer appear on Sparring. Your email sign-in is fully removed once the server update is applied; if you sign in before that, the app will ask you to create your profile again.'));
+  }catch(error){
+    console.warn('SPARRING v4.11: borrar cuenta',error);
+    $('deleteStatus').innerHTML='<div class="safety-status error">'+esc(
+      t('No pudimos borrar tu cuenta: ','We could not delete your account: ')
+      +((error&&error.message)||t('intentá de nuevo con buena conexión.','please try again with a good connection.')))+'</div>';
+  }finally{
+    deleteBusy=false; busy(btn,false); checkDeleteWord();
+  }
+};
+/* ---------- Textos legales v4.11 (ES/EN) ---------- */
+var LEGAL={
+privacy:{
+ title:['Política de privacidad','Privacy policy'],
+ sections:[
+  [['Qué es Sparring','What Sparring is'],
+   ['Sparring ayuda a personas mayores de 18 años en Aotearoa Nueva Zelanda a encontrar compañeros de entrenamiento de deportes de combate según disciplina, peso, nivel y disponibilidad. Esta política explica qué datos guarda la app, para qué y qué control tenés sobre ellos.',
+    'Sparring helps people aged 18+ in Aotearoa New Zealand find combat-sports training partners by discipline, weight, level and availability. This policy explains what data the app stores, what for, and the control you have over it.']],
+  [['Datos de tu cuenta y perfil','Your account and profile data'],
+   ['Con cuenta real guardamos tu email y contraseña (la contraseña la custodia el proveedor de autenticación, no la vemos), nombre y inicial del apellido, fecha de nacimiento, disciplina, nivel, peso, altura, intensidad preferida, biografía y foto principal si subís una. Tu fecha de nacimiento completa no se muestra a otros atletas: se muestra tu edad. Tu email tampoco se muestra a otros atletas.',
+    'With a real account we store your email and password (the password is held by the authentication provider; we never see it), first name and last-name initial, date of birth, discipline, level, weight, height, preferred intensity, bio and main photo if you upload one. Your full date of birth is not shown to other athletes: your age is. Your email is not shown to other athletes either.']],
+  [['Actividad en la app','Activity in the app'],
+   ['Guardamos tus intereses, matches, mensajes de chat, propuestas y sesiones de entrenamiento, valoraciones, bloqueos y reportes. Los mensajes los ve la persona con la que hiciste match. Los reportes los revisa el operador de Sparring; la persona reportada no ve quién la reportó. Los bloqueos no se anuncian a la persona bloqueada.',
+    'We store your interests, matches, chat messages, training proposals and sessions, ratings, blocks and reports. Messages are visible to the person you matched with. Reports are reviewed by the Sparring operator; the reported person does not see who reported them. Blocks are not announced to the blocked person.']],
+  [['Verificación +18 opcional','Optional 18+ verification'],
+   ['Si elegís verificar tu mayoría de edad con un documento, la imagen se lee solo en tu dispositivo: no se sube ni se guarda. Solo queda registrado el resultado (+18 verificado o no).',
+    'If you choose to verify your age with an ID document, the image is read only on your device: it is not uploaded or stored. Only the result (18+ verified or not) is kept.']],
+  [['Demo sin cuenta','No-account demo'],
+   ['La demo funciona solo en tu dispositivo: perfil, fotos, matches, chats, bloqueos y reportes de la demo no se envían a ningún servidor. Podés borrarlos en Perfil > Seguridad y privacidad.',
+    'The demo runs only on your device: demo profile, photos, matches, chats, blocks and reports are not sent to any server. You can delete them in Profile > Safety & privacy.']],
+  [['Dónde se guardan y con quién se comparten','Where data is stored and who it is shared with'],
+   ['Los datos de cuentas reales se guardan en Supabase, nuestro proveedor de base de datos, autenticación y fotos. No vendemos tus datos ni los usamos para publicidad. Tu perfil público (nombre e inicial, edad, disciplina, nivel, peso, foto e insignias) es visible para otros atletas con cuenta. El directorio de gimnasios es información pública de cada gimnasio; Sparring no reserva ni cobra por ellos.',
+    'Real-account data is stored with Supabase, our database, authentication and photo provider. We do not sell your data or use it for advertising. Your public profile (first name and initial, age, discipline, level, weight, photo and badges) is visible to other athletes with an account. The gym directory is each gym’s public information; Sparring does not book or charge for them.']],
+  [['Almacenamiento en tu dispositivo','Storage on your device'],
+   ['La app guarda en tu dispositivo tu sesión iniciada, el idioma, una copia de tu foto para cargarla rápido, los datos de la demo y, mientras se aplica la actualización del servidor, tus bloqueos. No usamos cookies de publicidad ni rastreadores de terceros.',
+    'The app stores on your device your signed-in session, language, a copy of your photo for fast loading, demo data and, until the server update is applied, your blocks. We use no advertising cookies or third-party trackers.']],
+  [['Cuánto tiempo y cómo borrar','How long we keep it and how to delete'],
+   ['Tus datos se conservan mientras tengas la cuenta. Podés borrar tu perfil y tu cuenta en Perfil > Seguridad y privacidad > Borrar cuenta; al hacerlo dejan de estar disponibles tu perfil, foto, matches, chats y sesiones. Las copias de respaldo del proveedor pueden tardar un tiempo en rotar. Si bloqueás o reportás a alguien, ese registro se conserva para cuidar la comunidad.',
+    'Your data is kept while you have the account. You can delete your profile and account in Profile > Safety & privacy > Delete account; your profile, photo, matches, chats and sessions then stop being available. Provider backups may take some time to rotate. If you block or report someone, that record is kept to protect the community.']],
+  [['Tus derechos','Your rights'],
+   ['Podés pedir acceso a tus datos, corregirlos (desde Editar perfil) o borrarlos (desde Seguridad y privacidad). Si algo no se puede hacer desde la app, contactá al operador de Sparring por el canal por el que recibiste la invitación. En Nueva Zelanda también podés reclamar ante la Office of the Privacy Commissioner.',
+    'You can request access to your data, correct it (from Edit profile) or delete it (from Safety & privacy). If something cannot be done in the app, contact the Sparring operator through the channel where you received your invitation. In New Zealand you can also complain to the Office of the Privacy Commissioner.']],
+  [['Cambios','Changes'],
+   ['Si esta política cambia de forma importante, lo avisaremos en la app y actualizaremos la fecha de esta página.',
+    'If this policy changes materially, we will say so in the app and update the date on this page.']]
+ ]},
+terms:{
+ title:['Términos de uso','Terms of use'],
+ sections:[
+  [['Aceptación y edad','Acceptance and age'],
+   ['Al crear una cuenta o usar la demo aceptás estos términos. Sparring es solo para personas de 18 años o más. Si no tenés 18, no uses la app.',
+    'By creating an account or using the demo you accept these terms. Sparring is only for people aged 18 or over. If you are under 18, do not use the app.']],
+  [['Qué hace (y qué no hace) Sparring','What Sparring does (and does not do)'],
+   ['Sparring te conecta con otros atletas para acordar entrenamientos. No es un gimnasio, no organiza ni supervisa sesiones, no reserva ni cobra por gimnasios, y no garantiza la identidad, el nivel ni la conducta de ninguna persona. La insignia +18 indica que un documento fue leído en el dispositivo de esa persona; no es una verificación de identidad completa.',
+    'Sparring connects you with other athletes to arrange training. It is not a gym, does not organise or supervise sessions, does not book or charge for gyms, and does not guarantee anyone’s identity, level or behaviour. The 18+ badge means an ID document was read on that person’s device; it is not a full identity verification.']],
+  [['Riesgo del sparring','Sparring risk'],
+   ['Los deportes de combate implican riesgo de lesión. Entrenás bajo tu responsabilidad: acordá intensidad, rounds y equipamiento antes de empezar, usá protección adecuada, preferí gimnasios o lugares públicos con supervisión, y pará de inmediato si algo no se respeta o te sentís mal. Consultá a un profesional de salud si tenés dudas sobre tu aptitud para entrenar.',
+    'Combat sports carry a risk of injury. You train at your own responsibility: agree on intensity, rounds and gear before starting, use proper protection, prefer gyms or supervised public places, and stop immediately if anything is not respected or you feel unwell. Talk to a health professional if you are unsure about your fitness to train.']],
+  [['Reglas de la comunidad','Community rules'],
+   ['Usá datos reales en tu perfil. Está prohibido acosar, amenazar, discriminar, enviar contenido sexual no solicitado, hacer spam o estafas, suplantar a otra persona, compartir datos de terceros y usar la app para fines ilegales. En el entrenamiento, respetá siempre la intensidad acordada.',
+    'Use real details in your profile. Harassment, threats, discrimination, unsolicited sexual content, spam or scams, impersonation, sharing other people’s data and illegal use are prohibited. In training, always respect the agreed intensity.']],
+  [['Bloquear y reportar','Blocking and reporting'],
+   ['Podés bloquear a cualquier persona desde Descubrir, su perfil o el chat: deja de aparecer en Descubrir, tus Matches y el chat, y podés desbloquearla en Perfil > Seguridad y privacidad. Podés reportar conductas con un motivo; el operador puede revisar, advertir, suspender o borrar cuentas que rompan estas reglas.',
+    'You can block anyone from Discover, their profile or chat: they stop appearing in Discover, your Matches and chat, and you can unblock them in Profile > Safety & privacy. You can report behaviour with a reason; the operator may review, warn, suspend or delete accounts that break these rules.']],
+  [['Tu contenido','Your content'],
+   ['Tu foto, biografía y mensajes son tuyos. Al subirlos nos das permiso para mostrarlos dentro de Sparring a los atletas que usan la app, solo para que el servicio funcione. No subas contenido que no sea tuyo o que rompa estas reglas.',
+    'Your photo, bio and messages are yours. By uploading them you give us permission to show them inside Sparring to athletes using the app, only so the service works. Do not upload content that is not yours or that breaks these rules.']],
+  [['Borrar tu cuenta','Deleting your account'],
+   ['Podés borrar tu cuenta cuando quieras en Perfil > Seguridad y privacidad. El borrado es definitivo: tu perfil, foto, matches, chats y sesiones dejan de estar disponibles.',
+    'You can delete your account anytime in Profile > Safety & privacy. Deletion is final: your profile, photo, matches, chats and sessions stop being available.']],
+  [['Disponibilidad','Availability'],
+   ['Sparring está en desarrollo: puede cambiar, fallar o dejar de estar disponible sin aviso. La demo usa perfiles de ejemplo y no conecta con personas reales.',
+    'Sparring is in development: it may change, fail or become unavailable without notice. The demo uses sample profiles and does not connect you with real people.']],
+  [['Ley aplicable','Governing law'],
+   ['Estos términos se rigen por las leyes de Aotearoa Nueva Zelanda. Nada en estos términos limita derechos que la ley no permita limitar.',
+    'These terms are governed by the laws of Aotearoa New Zealand. Nothing in these terms limits rights that the law does not allow to be limited.']]
+ ]}
+};
+window.openLegal=function(kind,from){
+  legalKind=(kind==='terms')?'terms':'privacy';
+  legalFrom=from||'safety';
+  go('legal');
+};
+window.legalBack=function(){
+  go(legalFrom==='welcome'?'welcome':legalFrom==='auth'?'auth':'safety');
+};
+function renderLegal(){
+  var doc=LEGAL[legalKind], en=lang()==='en';
+  setText('legalBackBtn','← Volver','← Back');
+  setText('legalTag','SPARRING · v4.11','SPARRING · v4.11');
+  $('legalTitle').textContent=en?doc.title[1]:doc.title[0];
+  $('legalUpdated').textContent=t('Última actualización: 1 de enero de 2027 · Versión 4.11',
+                                  'Last updated: 1 January 2027 · Version 4.11');
+  $('legalBody').innerHTML=doc.sections.map(function(s){
+    return '<h3>'+esc(en?s[0][1]:s[0][0])+'</h3><p>'+esc(en?s[1][1]:s[1][0])+'</p>';
+  }).join('');
+}
 
 /* ---------- Inicio ---------- */
 function bindAuthForms(){
