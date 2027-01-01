@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="SPARRING v4.8: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Verificación +18 opcional en Editar perfil. Demo sin cuenta también disponible.">
+<meta name="description" content="SPARRING v4.9: cuenta real con email para encontrar compañeros de entrenamiento de deportes de combate según nivel, peso y disponibilidad. Verificación +18 opcional en Editar perfil. Demo sin cuenta también disponible.">
 <meta name="theme-color" content="#0a0b0d">
-<title>SPARRING v4.8 — Cuenta real + demo · NZ</title>
+<title>SPARRING v4.9 — Cuenta real + demo · NZ</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0b0d%22/%3E%3Cpolygon%20points%3D%2220%2C7%2044%2C7%2057%2C20%2057%2C44%2044%2C57%2020%2C57%207%2C44%207%2C20%22%20fill%3D%22none%22%20stroke%3D%22%233a3d42%22%20stroke-width%3D%222.5%22/%3E%3Cpolygon%20points%3D%2215%2C19%2030%2C32%2015%2C45%2015%2C37.5%2021.5%2C32%2015%2C26.5%22%20fill%3D%22%23f2efe9%22/%3E%3Cpolygon%20points%3D%2249%2C19%2034%2C32%2049%2C45%2049%2C37.5%2042.5%2C32%2049%2C26.5%22%20fill%3D%22%23ff4a1f%22/%3E%3C/svg%3E">
 <meta name="apple-mobile-web-app-title" content="SPARRING">
 <meta name="mobile-web-app-capable" content="yes">
@@ -558,7 +558,7 @@ button[disabled]{opacity:.55}
     <button class="secondary" type="button" onclick="openAuth('login')" data-es="Ya tengo cuenta · Iniciar sesión" data-en="I have an account · Log in">Ya tengo cuenta · Iniciar sesión</button>
     <div class="or-row" data-es="o" data-en="or">o</div>
     <button class="secondary demo-entry" type="button" onclick="enterDemoMode()" data-es="Entrar a la demo (sin cuenta)" data-en="Enter the demo (no account)">Entrar a la demo (sin cuenta)</button>
-    <p class="sub" style="font-size:13px" data-es="v4.8 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil." data-en="v4.8 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. 18+ ID verification is optional, in Edit profile.">v4.8 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil.</p>
+    <p class="sub" style="font-size:13px" data-es="v4.9 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil." data-en="v4.9 · Real account with email confirmation, or a local no-account demo. Connecting shows the full flow: match, chat, session and rating. 18+ ID verification is optional, in Edit profile.">v4.9 · Cuenta real con email y confirmación por correo, o demo local sin cuenta. Conectar muestra el flujo completo: match, chat, sesión y valoración. La verificación +18 con documento es opcional, en Editar perfil.</p>
   </div>
   <div class="hero-foot">Auckland · Aotearoa New Zealand</div>
 </section>
@@ -567,7 +567,7 @@ button[disabled]{opacity:.55}
 <section id="auth" class="screen">
   <button onclick="go('welcome')" style="background:none;color:#aaa;padding:0">← Volver</button>
   <div class="logo">SPARRING</div>
-  <div class="tag" data-es="Cuenta real · v4.8" data-en="Real account · v4.8">Cuenta real · v4.8</div>
+  <div class="tag" data-es="Cuenta real · v4.9" data-en="Real account · v4.9">Cuenta real · v4.9</div>
 
   <div id="authMain">
     <div class="auth-tabs" role="tablist">
@@ -3618,7 +3618,7 @@ async function handleNewPasswordSubmit(ev){
 }
 
 /* ---------- Perfil real ---------- */
-function applyRowToProfile(row){
+function applyRowToProfile(row,keepPendingPhoto){
   profileRow=row||null; profileLoaded=true;
   if(!row){ userProfile.ageVerified=false; return; }
   userProfile.ageVerified=!!row.is_verified;
@@ -3633,7 +3633,14 @@ function applyRowToProfile(row){
   userProfile.sessionsCompleted=row.sessions_completed||0;
   userProfile.roundsCompleted=row.rounds_completed||0;
   userProfile.idSkipped=true; userProfile.demoMode=false;
-  if(row.foto_url && typeof safePhotoUrl==='function' && safePhotoUrl(row.foto_url)) userProfile.photos[0]=row.foto_url;
+  /* Foto principal determinista (v4.9): manda la de la cuenta. Sin esto,
+     al iniciar sesión quedaba la foto demo/local anterior o ninguna, y
+     parecía que la foto «se borraba». Solo se conserva la foto recién
+     elegida y todavía no subida cuando quien guarda lo pide. */
+  var pendingPhoto=(keepPendingPhoto&&typeof userProfile.photos[0]==='string'
+    &&userProfile.photos[0].indexOf('data:')===0)?userProfile.photos[0]:null;
+  userProfile.photos[0]=pendingPhoto
+    ||((row.foto_url&&typeof safePhotoUrl==='function'&&safePhotoUrl(row.foto_url))?row.foto_url:null);
   /* Formularios en sintonía con la cuenta: nada de valores demo viejos. */
   var sync=function(id,v){ var el=$(id); if(el) el.value=v||''; };
   sync('inputName',userProfile.name); sync('inputLastName',userProfile.lastName); sync('inputDob',userProfile.dob);
@@ -3660,6 +3667,37 @@ function fillOnboardingFromProfile(){
     userProfile.sr=500; userProfile.sessionsCompleted=0; userProfile.roundsCompleted=0; userProfile.srHistory=[500];
   }
 }
+/* v4.9 · La foto principal no se borra al iniciar sesión.
+   Antes la persistencia dependía de una sola cadena frágil: subir al
+   bucket «fotos» y guardar foto_url, con los errores tapados por el
+   aviso de «perfil guardado»; si algo fallaba, la foto vivía solo en
+   memoria y al volver a entrar ya no estaba. Ahora, en orden:
+   1) foto_url de la cuenta (URL del bucket o, si el bucket falla, la
+      imagen reducida guardada en la propia columna);
+   2) el objeto público del bucket, probado directo (listar el bucket
+      puede volver vacío por permisos aunque la foto exista);
+   3) copia local de ESTA cuenta en este dispositivo, que además
+      reintenta subirla a la cuenta al iniciar sesión. */
+function photoCacheKey(userId){ return 'sparring-v49-photo-'+userId; }
+function rememberPhotoCache(){
+  if(!session||!session.user) return;
+  var photo=userProfile.photos[0];
+  try{
+    if(typeof photo==='string'&&photo
+        &&(photo.indexOf('data:')===0||safePhotoUrl(photo)))
+      localStorage.setItem(photoCacheKey(session.user.id),
+        JSON.stringify({photo:photo,at:Date.now()}));
+  }catch(e){ /* sin espacio local: la cuenta sigue siendo la fuente */ }
+}
+function readPhotoCache(userId){
+  try{
+    var parsed=JSON.parse(localStorage.getItem(photoCacheKey(userId))||'null');
+    if(parsed&&typeof parsed.photo==='string'
+        &&(parsed.photo.indexOf('data:')===0||safePhotoUrl(parsed.photo)))
+      return parsed;
+  }catch(e){}
+  return null;
+}
 async function loadOwnProfile(){
   if(!api||!session){ profileLoaded=false; return null; }
   try{
@@ -3667,14 +3705,42 @@ async function loadOwnProfile(){
     if(res.error) throw res.error;
     applyRowToProfile(res.data||null);
     if(profileRow && !userProfile.photos[0]){
+      /* foto_url vacío: la foto puede estar igual en el bucket. Se
+         prueba la URL pública directa; el listado queda de respaldo. */
       try{
-        var list=await api.storage.from('fotos').list(session.user.id,{limit:10});
-        var has=list.data&&list.data.some(function(f){return f.name==='perfil.jpg';});
-        if(has){
-          var pub=api.storage.from('fotos').getPublicUrl(session.user.id+'/perfil.jpg');
-          if(pub&&pub.data&&pub.data.publicUrl) userProfile.photos[0]=pub.data.publicUrl;
+        var pub=api.storage.from('fotos').getPublicUrl(session.user.id+'/perfil.jpg');
+        var publicUrl=pub&&pub.data&&pub.data.publicUrl;
+        if(publicUrl){
+          var probe=await fetch(publicUrl,{method:'HEAD'});
+          if(probe&&probe.ok){
+            userProfile.photos[0]=publicUrl;
+            /* Completar foto_url para la próxima vez (si la columna
+               existe; si no, la foto igual se encuentra por el bucket). */
+            try{ await api.from('perfiles_atletas').update({foto_url:publicUrl})
+              .eq('user_id',session.user.id); }catch(e){}
+          }
+        }
+        if(!userProfile.photos[0]){
+          var list=await api.storage.from('fotos').list(session.user.id,{limit:10});
+          var has=list.data&&list.data.some(function(f){return f.name==='perfil.jpg';});
+          if(has&&publicUrl) userProfile.photos[0]=publicUrl;
         }
       }catch(e){}
+    }
+    if(profileRow){
+      var cached=readPhotoCache(session.user.id);
+      var serverUpdatedAt=profileRow.updated_at?Date.parse(profileRow.updated_at):0;
+      if(cached&&cached.photo.indexOf('data:')===0
+          &&cached.photo!==userProfile.photos[0]
+          &&(!userProfile.photos[0]||cached.at>serverUpdatedAt)){
+        /* Foto elegida en este dispositivo que no llegó a la cuenta:
+           se muestra y se reintenta subir ahora, no se pierde. */
+        userProfile.photos[0]=cached.photo;
+        try{ await uploadMainPhoto(); }catch(e){}
+      }else if(!userProfile.photos[0]&&cached){
+        userProfile.photos[0]=cached.photo;
+      }
+      if(userProfile.photos[0]) rememberPhotoCache();
     }
     return profileRow;
   }catch(error){
@@ -3688,20 +3754,44 @@ function dataUrlToBlob(dataUrl){
   for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
   return new Blob([arr],{type:mime});
 }
+/* Deja la foto principal guardada EN LA CUENTA y devuelve true si lo
+   logró (o si no hay foto). Nunca da por guardada una foto que solo
+   quedó en memoria: ese era el «se me borra al iniciar sesión». */
 async function uploadMainPhoto(){
   var photo=userProfile.photos[0];
-  if(!photo||typeof photo!=='string'||photo.indexOf('data:')!==0) return null;
-  var path=session.user.id+'/perfil.jpg';
-  var up=await api.storage.from('fotos').upload(path,dataUrlToBlob(photo),{contentType:'image/jpeg',upsert:true});
-  if(up.error) throw up.error;
-  var pub=api.storage.from('fotos').getPublicUrl(path);
-  var url=pub&&pub.data&&pub.data.publicUrl;
-  if(url){
-    userProfile.photos[0]=url;
-    /* foto_url puede no existir todavía: si falta, la foto igual queda en el bucket. */
-    try{ await api.from('perfiles_atletas').update({foto_url:url}).eq('user_id',session.user.id); }catch(e){}
+  if(!photo||typeof photo!=='string') return true;
+  if(photo.indexOf('data:')!==0){
+    /* Ya es una URL: asegurar que foto_url apunte a ella. */
+    if(!safePhotoUrl(photo)) return false;
+    var keep=await api.from('perfiles_atletas').update({foto_url:photo})
+      .eq('user_id',session.user.id);
+    return !keep.error;
   }
-  return url;
+  var path=session.user.id+'/perfil.jpg';
+  try{
+    var up=await api.storage.from('fotos').upload(path,dataUrlToBlob(photo),{contentType:'image/jpeg',upsert:true});
+    if(up.error) throw up.error;
+    var pub=api.storage.from('fotos').getPublicUrl(path);
+    var url=pub&&pub.data&&pub.data.publicUrl;
+    if(url){
+      userProfile.photos[0]=url;
+      /* foto_url puede no existir todavía: si falta, la foto igual
+         queda en el bucket y loadOwnProfile la encuentra ahí. */
+      try{ await api.from('perfiles_atletas').update({foto_url:url}).eq('user_id',session.user.id); }catch(e){}
+      return true;
+    }
+  }catch(bucketError){
+    console.warn('SPARRING v4.9: bucket de fotos no disponible, se guarda en el perfil',bucketError);
+  }
+  /* Respaldo: la imagen ya viene reducida (800 px), así que cabe en la
+     columna foto_url y la foto queda en la cuenta igual. */
+  if(photo.length<=600000){
+    var saved=await api.from('perfiles_atletas').update({foto_url:photo})
+      .eq('user_id',session.user.id);
+    if(!saved.error) return true;
+    console.warn('SPARRING v4.9: foto_url tampoco aceptó la foto',saved.error);
+  }
+  return false;
 }
 async function saveRealProfile(){
   if(!isReal()) return false;
@@ -3720,13 +3810,33 @@ async function saveRealProfile(){
     is_verified:!!userProfile.ageVerified,
     updated_at:new Date().toISOString()
   };
+  /* La foto viaja en el mismo guardado: si ya es URL no se pierde, y si
+     es recién elegida queda en foto_url aunque el bucket falle después.
+     Si la columna foto_url no existiera, se reintenta sin ella. */
+  var photo=userProfile.photos[0];
+  var photoInRow=(typeof photo==='string'&&photo
+    &&(safePhotoUrl(photo)||(photo.indexOf('data:')===0&&photo.length<=600000)));
+  if(photoInRow) row.foto_url=photo;
   var res=await api.from('perfiles_atletas').upsert(row,{onConflict:'user_id'}).select().maybeSingle();
+  if(res.error&&photoInRow){
+    delete row.foto_url;
+    res=await api.from('perfiles_atletas').upsert(row,{onConflict:'user_id'}).select().maybeSingle();
+  }
   if(res.error) throw res.error;
-  if(res.data) applyRowToProfile(res.data);
-  try{ await uploadMainPhoto(); }
+  if(res.data) applyRowToProfile(res.data,true);
+  var photoSaved=true;
+  try{ photoSaved=await uploadMainPhoto(); }
   catch(photoError){
-    console.warn('SPARRING v4: foto no subida',photoError);
-    toast(t('Perfil guardado, pero la foto no se pudo subir. Probá de nuevo desde tu perfil.','Profile saved, but the photo could not be uploaded. Try again from your profile.'),'error');
+    console.warn('SPARRING v4.9: foto no subida',photoError);
+    photoSaved=false;
+  }
+  /* Copia local de esta cuenta: aunque la subida falle, la foto no
+     desaparece al cerrar y volver a iniciar sesión en este teléfono. */
+  rememberPhotoCache();
+  if(userProfile.photos[0]&&!photoSaved){
+    toast(t('Perfil guardado. La foto quedó en este dispositivo, pero no se pudo subir a tu cuenta: probá guardar de nuevo con buena conexión.',
+      'Profile saved. Your photo is kept on this device, but it could not be uploaded to your account: try saving again with a good connection.'),'error');
+    return false;
   }
   return true;
 }
@@ -3773,7 +3883,12 @@ window.logoutApp=async function(){
 function safePhotoUrl(u){
   if(typeof u!=='string') return null;
   var prefix=BACKEND_URL+'/storage/v1/object/public/fotos/';
-  return u.indexOf(prefix)===0 && !/["'<>\s]/.test(u) ? u : null;
+  if(u.indexOf(prefix)===0 && !/["'<>\s]/.test(u)) return u;
+  /* v4.9: foto reducida guardada en foto_url cuando el bucket no está
+     disponible. Solo imagen base64 estricta, nada de HTML ni scripts. */
+  if(u.length<=600000
+      &&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)) return u;
+  return null;
 }
 function mapRealCandidate(row){
   var name=(row.nombre||'').trim();
@@ -3848,8 +3963,11 @@ window.skipIdVerification=async function(fromPrefs){
   if(isReal()){
     var btn=$('skipIdBtn'); busy(btn,true,t('Guardando…','Saving…'));
     try{
-      await saveRealProfile();
-      toast(t('Perfil real guardado en tu cuenta.','Real profile saved to your account.'),'success');
+      var savedOk=await saveRealProfile();
+      /* Si la foto no llegó a la cuenta, saveRealProfile ya avisó:
+         no tapar ese aviso con uno de éxito. */
+      if(savedOk!==false)
+        toast(t('Perfil real guardado en tu cuenta.','Real profile saved to your account.'),'success');
       realDiscoverState='idle';
       go('discover'); loadDiscoverReal(true);
     }catch(error){
@@ -4023,8 +4141,9 @@ window.saveProfileChanges=async function(){
   Object.assign(userProfile,{name:name,lastName:last,dob:dob,bio:$('editBio').value.trim()});
   $('inputName').value=name; $('inputLastName').value=last; $('inputDob').value=dob;
   try{
-    await saveRealProfile();
-    toast(t('Perfil guardado en tu cuenta.','Profile saved to your account.'),'success');
+    var savedOk=await saveRealProfile();
+    if(savedOk!==false)
+      toast(t('Perfil guardado en tu cuenta.','Profile saved to your account.'),'success');
     go('my_profile');
   }catch(error){
     toast(t('No pudimos guardar tu perfil: ','We could not save your profile: ')+((error&&error.message)||''),'error');
@@ -4221,7 +4340,7 @@ async function persistAgeVerified(){
     .update({is_verified:true,updated_at:new Date().toISOString()})
     .eq('user_id',session.user.id).select().maybeSingle();
   if(res.error) throw res.error;
-  if(res.data){ applyRowToProfile(res.data); return; }
+  if(res.data){ applyRowToProfile(res.data,true); return; }
   /* Todavía no hay fila de perfil: se crea con la verificación puesta. */
   userProfile.ageVerified=true;
   try{ await saveRealProfile(); }
